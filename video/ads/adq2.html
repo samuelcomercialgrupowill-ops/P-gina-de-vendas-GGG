@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:720px;height:1280px;overflow:hidden;background:linear-gradient(180deg,#140B2E 0%,#2A1450 45%,#5B2448 80%,#7A3040 100%);color:#FFF6EE;font-family:Inter,sans-serif;position:relative;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+#stars,#fx{position:absolute;left:0;top:0;width:720px;height:1280px}
+.sc{position:absolute;inset:0;display:none}
+.D{font-family:"Bricolage Grotesque";font-weight:800;letter-spacing:-.03em;line-height:.95}
+.tag{position:absolute;left:50%;padding:14px 28px;border-radius:999px;font:900 40px "Bricolage Grotesque";letter-spacing:-.01em;white-space:nowrap;box-shadow:0 18px 40px -10px rgba(0,0,0,.5)}
+#phone{position:absolute;left:210px;top:400px;width:300px;height:580px;border-radius:52px;background:#1A1528;border:10px solid #2D2640;box-shadow:0 50px 100px -20px rgba(0,0,0,.7),inset 0 0 0 2px #3A3150;overflow:hidden}
+#feed{position:absolute;left:14px;right:14px;top:0}
+#feed i{display:block;height:150px;border-radius:22px;margin-top:14px}
+#notch{position:absolute;left:50%;top:10px;width:90px;height:22px;margin-left:-45px;border-radius:12px;background:#0B0814;z-index:2}
+.orb{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE2A8,#FF9A3D 55%,#E2541E);box-shadow:0 0 30px rgba(255,150,60,.8);display:grid;place-items:center;color:#fff;font-size:26px}
+.coin{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF3B0,#FFC93D 50%,#D99100);border:4px solid #B87800;display:grid;place-items:center;font:900 22px Inter;color:#8A5A00}
+#pig{position:absolute;left:150px;top:640px;width:420px}
+#count{position:absolute;left:50%;top:420px;transform:translateX(-50%);padding:16px 34px;border-radius:24px;background:rgba(20,12,40,.7);border:2px solid rgba(255,201,61,.5);font:900 64px "Bricolage Grotesque";color:#FFC93D;white-space:nowrap}
+#hg{position:absolute;left:180px;top:360px;width:360px;height:520px}
+#pad{position:absolute;left:190px;top:560px;width:340px;height:380px}
+.page{position:absolute;inset:0;border-radius:28px;background:#FFF6EE;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);overflow:hidden;color:#2A1450;text-align:center}
+.page .hd{height:90px;background:linear-gradient(#FF7A45,#E2541E);color:#fff;font:900 34px "Bricolage Grotesque";display:grid;place-items:center;letter-spacing:.04em}
+.page .n{font:800 200px/1 "Bricolage Grotesque";margin-top:30px;letter-spacing:-.04em}
+#cap{position:absolute;left:40px;right:40px;bottom:150px;text-align:center;font:800 34px/1.3 Inter;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+#cap span{display:inline-block;margin:0 .14em}
+#cap .k{color:#FFC93D}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 60%,rgba(0,0,0,.5))}
+</style></head><body>
+<canvas id="stars" width="720" height="1280"></canvas>
+<div class="sc" id="s1">
+ <div id="phone"><div id="notch"></div><div id="feed"></div></div>
+ <div id="orbs"></div>
+ <div class="tag" id="t1" style="top:200px;background:#FF9A3D;color:#2A1450">SUA ATENÇÃO</div>
+ <div class="tag" id="t2" style="top:290px;background:#FFF6EE;color:#2A1450">DE GRAÇA</div>
+</div>
+<div class="sc" id="s2">
+ <div class="tag" id="t3" style="top:190px;background:#FFC93D;color:#2A1450;font-size:46px">PRA QUEM SABE COBRAR</div>
+ <div id="count">R$ 0</div>
+ <div id="coins"></div>
+ <svg id="pig" viewBox="0 0 420 330"><ellipse cx="210" cy="300" rx="150" ry="18" fill="rgba(0,0,0,.3)"/>
+  <rect x="95" y="230" width="44" height="70" rx="16" fill="#E8667A"/><rect x="270" y="230" width="44" height="70" rx="16" fill="#E8667A"/>
+  <path d="M120 70 L95 10 L170 45 Z" fill="#E8667A"/><ellipse cx="210" cy="170" rx="170" ry="125" fill="#FF8FA0"/>
+  <ellipse cx="160" cy="120" rx="80" ry="40" fill="rgba(255,255,255,.25)"/><rect x="170" y="52" width="90" height="16" rx="8" fill="#9C3550"/>
+  <ellipse cx="365" cy="175" rx="42" ry="34" fill="#E8667A"/><circle cx="355" cy="170" r="7" fill="#9C3550"/><circle cx="378" cy="170" r="7" fill="#9C3550"/>
+  <circle cx="300" cy="130" r="10" fill="#2A1450"/></svg>
+</div>
+<div class="sc" id="s3">
+ <svg id="hg" viewBox="0 0 360 520"><defs><clipPath id="gl"><path d="M100 70 H260 Q260 170 190 255 Q260 340 260 450 H100 Q100 340 170 255 Q100 170 100 70Z"/></clipPath></defs>
+  <g id="hgr" style="transform-origin:180px 260px">
+  <path d="M100 70 H260 Q260 170 190 255 Q260 340 260 450 H100 Q100 340 170 255 Q100 170 100 70Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.6)" stroke-width="6"/>
+  <g clip-path="url(#gl)"><polygon id="sTop" fill="#FFC93D"/><polygon id="sBot" fill="#FFC93D"/><rect id="sStr" x="177" width="6" fill="#FFC93D"/></g>
+  <rect x="60" y="40" width="240" height="34" rx="12" fill="#C77B3E"/><rect x="60" y="446" width="240" height="34" rx="12" fill="#C77B3E"/>
+  <rect x="78" y="74" width="14" height="372" fill="#A8622E"/><rect x="268" y="74" width="14" height="372" fill="#A8622E"/></g></svg>
+ <div style="position:absolute;left:0;right:0;top:170px;text-align:center"><div class="D" id="h3" style="font-size:120px;color:#FFC93D">3 HORAS</div></div>
+ <div class="tag" id="t4" style="top:920px;background:#FFF6EE;color:#2A1450">POR DIA NO FEED?</div>
+</div>
+<div class="sc" id="s4">
+ <div style="position:absolute;left:0;right:0;top:170px;text-align:center"><div class="D" id="d4" style="font-size:150px;color:#FFC93D">45 DIAS</div><div class="D" style="font-size:60px;margin-top:6px">por ano</div></div>
+ <div id="pad"></div>
+</div>
+<canvas id="fx" width="720" height="1280"></canvas><div id="vig"></div>
+<div id="cap"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const K=(t,a,d)=>cl((t-a)/d);
+window.END=8.6;
+const LN=[[0.15,2.54,"Todo dia você dá sua [atenção] de graça..."],[2.69,1.68,"pra quem sabe [cobrar] por ela."],[4.37,2.03,"Três horas por dia no [feed?]"],[6.40,1.96,"São [quarenta e cinco dias] por ano."]];
+const W=[];LN.forEach(([st,du,tx],li)=>{let key=false;const toks=[];tx.split(' ').forEach(w=>{let k=key;if(w.startsWith('[')){k=true;key=true;w=w.slice(1)}if(w.includes(']')){w=w.replace(']','');toks.push({w,k:true});key=false;return}toks.push({w,k})});
+ const end=st+du*.9;const wt=toks.map(x=>x.w.length+2);const tot=wt.reduce((a,b)=>a+b,0);let a=st;toks.forEach((x,i)=>{x.s=a;a+=(end-st)*wt[i]/tot;x.line=li;W.push(x)})});
+const T=i=>W[i].s;const S=[0.15,2.69,4.37,6.40];
+window.SFX={whoosh:[2.5,4.22,6.25],boom:[1.95,7.6]};
+let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+// estrelas em 3 camadas (parallax)
+const ST=[];for(let i=0;i<120;i++)ST.push({x:r()*720,y:r()*2560,z:[.25,.55,1][i%3],s:.6+r()*1.8,ph:r()*6});
+const sx=$('stars').getContext('2d');
+// feed do celular
+const COL=['linear-gradient(135deg,#FF9A3D,#E2541E)','linear-gradient(135deg,#7C5CFF,#4B2DB8)','linear-gradient(135deg,#3DDCB0,#178F72)','linear-gradient(135deg,#FF6FA0,#C2335E)','linear-gradient(135deg,#FFD34D,#D99100)'];
+for(let i=0;i<14;i++)$('feed').insertAdjacentHTML('beforeend',`<i style="background:${COL[i%5]}"></i>`);
+// orbes de atencao
+const OR=[];for(let i=0;i<16;i++){OR.push({t0:.55+i*.11,x0:300+r()*120,sw:40+r()*70,ph:r()*6,d:1.3+r()*.4});$('orbs').insertAdjacentHTML('beforeend',`<div class="orb">${i%2?'♥':'👁'}</div>`)}
+const orbs=$('orbs').children;
+// moedas
+const CN=[];for(let i=0;i<12;i++){CN.push({t0:2.95+i*.11,x0:200+r()*320,rot:r()*360});$('coins').insertAdjacentHTML('beforeend','<div class="coin">R$</div>')}
+const coins=$('coins').children;
+// paginas do calendario
+for(let i=0;i<10;i++)$('pad').insertAdjacentHTML('beforeend','<div class="page"><div class="hd">DIAS NO FEED</div><div class="n">1</div></div>');
+const pages=[...$('pad').children].reverse();
+function sc(id,a,b,t){const e=$(id);const on=t>=a&&t<=b;e.style.display=on?'block':'none';return on}
+function pop(el,t,a,base=''){const k=back(K(t,a,.4));el.style.opacity=K(t,a,.08);el.style.transform=`${base} scale(${k.toFixed(3)})`}
+window.render=function(t){
+ // camera: sobe na cena 2, desliza de lado na 3
+ const camY=1280*eio(K(t,S[1]-.15,.55));
+ sx.clearRect(0,0,720,1280);ST.forEach(s=>{const y=((s.y+camY*s.z*.6+t*6*s.z)%2560+2560)%2560-640;if(y<0||y>1280)return;sx.globalAlpha=.35+.5*s.z*(0.6+0.4*Math.sin(t*2.2+s.ph));sx.fillStyle='#FFF1DA';sx.beginPath();sx.arc(s.x,y,s.s*s.z+.4,0,6.283);sx.fill()});sx.globalAlpha=1;
+ // cena 1: celular + atencao saindo
+ if(sc('s1',0,S[1]+.45,t)){$('s1').style.transform=`translate3d(0,${camY}px,0)`;
+  const k=back(K(t,0,.6));$('phone').style.transform=`translate3d(0,${(Math.sin(t*2)*8).toFixed(1)}px,0) rotate(${(Math.sin(t*1.3)*2).toFixed(2)}deg) scale(${(.6+.4*k).toFixed(3)})`;
+  $('feed').style.transform=`translate3d(0,${-((t*260)%820).toFixed(1)}px,0)`;
+  OR.forEach((o,i)=>{const lt=(t-o.t0)/o.d;const el=orbs[i];if(lt<0||lt>1){el.style.display='none';return}el.style.display='grid';
+   const y=420-lt*560;const x=o.x0+Math.sin(lt*4+o.ph)*o.sw*lt;el.style.left=x+'px';el.style.top=y+'px';el.style.transform=`scale(${(back(lt*4)*(1-lt*.3)).toFixed(3)})`;el.style.opacity=cl((1-lt)*3)});
+  pop($('t1'),t,T(5)-.05,'translateX(-50%) rotate(-4deg)');
+  const sw=Math.sin((t-T(7))*7)*Math.exp(-(t-T(7))*2.2)*14;pop($('t2'),t,T(6),`translateX(-50%) rotate(${(t>T(7)?sw:3).toFixed(2)}deg)`)}
+ // cena 2: cofrinho recebendo moedas
+ if(sc('s2',S[1]-.15,S[2]+.4,t)){const out=eio(K(t,S[2]-.15,.5));$('s2').style.transform=`translate3d(${-720*out}px,${camY-1280}px,0)`;
+  pop($('t3'),t,T(11)-.05,'translateX(-50%)');
+  const kc=ease(K(t,3.0,.3));$('count').style.opacity=kc;$('count').textContent='R$ '+Math.round(18430*eio(K(t,3.0,1.25))).toLocaleString('pt-BR');
+  let hit=0;CN.forEach((c,i)=>{const lt=(t-c.t0)/.55;const el=coins[i];if(lt<0||lt>1){el.style.display='none';if(lt>1)hit=Math.max(hit,1-cl((t-c.t0-.55)/.15));return}el.style.display='grid';
+   const e=lt*lt;el.style.left=(c.x0+(360-c.x0)*ease(lt))+'px';el.style.top=(330+e*400)+'px';el.style.transform=`rotateY(${(c.rot+t*700)%360}deg) scale(${1-.4*e})`;el.style.filter=lt>.3?`blur(${(e*3).toFixed(1)}px)`:'none'});
+  const sq=Math.sin(t*40)*hit*.04;$('pig').style.transform=`scale(${(1+sq).toFixed(3)},${(1-sq).toFixed(3)}) translate3d(0,${(Math.sin(t*2)*6).toFixed(1)}px,0)`;$('pig').style.transformOrigin='50% 100%'}
+ // cena 3: ampulheta (wipe lateral)
+ if(sc('s3',S[2]-.15,S[3]+.4,t)){const inn=eio(K(t,S[2]-.15,.5)),out=eio(K(t,S[3]-.15,.5));$('s3').style.transform=`translate3d(${720*(1-inn)-720*out}px,0,0)`;
+  $('hgr').style.transform=`rotate(${(180+180*back(K(t,S[2]+.05,.6))).toFixed(2)}deg)`;
+  const p=eio(K(t,4.75,1.6));const yT=95+150*p;const hw=Math.max(0,75*(1-(yT-95)/155));
+  $('sTop').setAttribute('points',`${180-hw-30},${yT} ${180+hw+30},${yT} 180,258 180,258`);
+  const q=Math.sqrt(p);$('sBot').setAttribute('points',`${180-90*q},452 ${180+90*q},452 180,${452-130*q}`);
+  const fl=t>4.75&&t<6.3;$('sStr').setAttribute('y',255);$('sStr').setAttribute('height',fl?Math.max(0,452-130*q-255):0);
+  pop($('h3'),t,T(14)-.05);pop($('t4'),t,T(17)-.05,'translateX(-50%)')}
+ // cena 4: calendario arrancando paginas
+ if(sc('s4',S[3]-.15,END,t)){const inn=eio(K(t,S[3]-.15,.5));$('s4').style.transform=`translate3d(${720*(1-inn)}px,0,0)`;
+  const n=Math.max(1,Math.round(45*eio(K(t,6.65,1.0))));const kd=K(t,6.6,.3);$('d4').parentNode.style.opacity=kd;
+  $('d4').textContent=n+' DIAS';$('d4').style.transform=`scale(${(1+.15*Math.sin(K(t,7.6,.3)*Math.PI)).toFixed(3)})`;
+  // pagina de baixo mostra o dia atual, as de cima voam
+  pages.forEach((pg,j)=>{const fly=K(t,6.65+j*.11,.55);pg.querySelector('.n').textContent=j<9?Math.max(1,Math.round(n*(j+1)/10)):n;
+   if(j==9){pg.style.transform='none';pg.style.filter='none';pg.style.opacity=1;return}
+   const e=ease(fly);pg.style.opacity=t<6.65+j*.11?1:1-K(fly,.7,.3);pg.style.transform=`translate3d(${(e*420).toFixed(0)}px,${(-e*520+e*e*120).toFixed(0)}px,0) rotate(${(e*55).toFixed(1)}deg)`;pg.style.filter=fly>0&&fly<1?`blur(${(Math.sin(fly*Math.PI)*6).toFixed(1)}px)`:'none'});
+  $('pad').style.transform=`translate3d(0,${(Math.sin(t*2)*6).toFixed(1)}px,0)`}
+ // legenda
+ let li=-1;LN.forEach((l,i)=>{if(t>=l[0]-.05)li=i});const cap=$('cap');
+ if(cap.dataset.l!=li){cap.dataset.l=li;cap.innerHTML=li<0?'':W.filter(x=>x.line==li).map(x=>`<span${x.k?' class="k"':''}>${x.w}</span>`).join('')}
+ if(li>=0){const ws=W.filter(x=>x.line==li);[...cap.children].forEach((s,i)=>{const k=ease(K(t,ws[i].s,.12));s.style.opacity=k;s.style.transform=`translate3d(0,${(1-k)*10}px,0)`})}
+ return document.fonts.ready};
+render(0);
+</script></body></html>
