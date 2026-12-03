@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Special+Elite&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:720px;height:1280px;overflow:hidden;background:#E8E0CE;color:#161412;font-family:Inter,sans-serif;position:relative;-webkit-font-smoothing:antialiased}
+#cols{position:absolute;inset:-40px;columns:4;column-gap:26px;padding:40px;font:13px/1.45 Georgia,serif;color:#161412;opacity:.07;text-align:justify}
+#mast{position:absolute;left:30px;right:30px;top:52px;border-top:3px solid #161412;border-bottom:1px solid #161412;padding:8px 0;display:flex;justify-content:space-between;font:15px "Special Elite";letter-spacing:.06em}
+.sc{position:absolute;inset:0;display:none}
+.cut{position:absolute;background:#F7F2E6;box-shadow:0 18px 30px -12px rgba(40,25,10,.45),0 2px 4px rgba(40,25,10,.25);padding:14px;opacity:0}
+.cut img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.04);mix-blend-mode:multiply}
+.tape{position:absolute;width:110px;height:34px;background:rgba(240,228,190,.75);box-shadow:0 1px 2px rgba(0,0,0,.12);opacity:0}
+.S{position:absolute;left:0;right:0;text-align:center;font-family:"DM Serif Display";line-height:.95;letter-spacing:-.01em;opacity:0}
+.mk{position:relative;display:inline-block;padding:0 .12em}
+.mk i{position:absolute;left:-.05em;right:-.05em;top:.16em;bottom:.02em;background:#FFD60A;transform-origin:0 50%;z-index:-1;clip-path:polygon(1% 8%,99% 0,100% 92%,0 100%);transform:scaleX(0)}
+.stamp{position:absolute;border:7px solid #D7261E;color:#D7261E;border-radius:10px;padding:8px 22px;font:900 62px Inter;letter-spacing:.02em;filter:url(#rough);mix-blend-mode:multiply;white-space:nowrap;opacity:0}
+.strip{position:absolute;background:#F7F2E6;padding:12px 32px;font:34px "Special Elite";box-shadow:0 10px 18px -8px rgba(40,25,10,.45);white-space:nowrap;opacity:0}
+.note{position:absolute;background:#FBF8EE;padding:26px 30px;font:36px/1.9 "Special Elite";box-shadow:0 14px 24px -10px rgba(40,25,10,.45);opacity:0;background-image:repeating-linear-gradient(transparent 0 66px,rgba(80,120,200,.25) 66px 68px)}
+#wipe{position:absolute;top:-40px;bottom:-40px;width:900px;background:#CFC3A6;display:none;box-shadow:0 0 40px rgba(40,25,10,.4)}
+#cap{position:absolute;left:40px;right:40px;bottom:130px;text-align:center;font:800 32px/1.35 Inter}
+#cap span{display:inline-block;margin:0 .1em;padding:0 .12em}
+#cap .k{background:#FFD60A}
+#noise{position:absolute;left:0;top:0;width:720px;height:1280px;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(60,40,20,.35))}
+svg.draw{position:absolute;overflow:visible}
+svg.draw path{fill:none;stroke:#D7261E;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></svg>
+<div id="cols"></div>
+<div id="mast"><span>O DIÁRIO DO FEED</span><span>EDIÇÃO DE HOJE</span><span>TESTE GRÁTIS</span></div>
+
+<div class="sc" id="s0">
+ <div class="S" id="a_h1" style="top:150px;font-size:62px">Todo dia você dá sua</div>
+ <div class="cut" id="a_c" style="left:90px;top:250px;width:540px;height:420px"><img src="vox/olho.jpg" style="object-position:50% 58%"></div>
+ <svg class="draw" style="left:250px;top:330px" width="240" height="240" viewBox="0 0 240 240"><path id="a_o" d="M120 14 C190 10 232 60 226 122 C220 190 160 230 104 224 C40 218 8 166 14 108 C20 52 70 18 132 20" stroke-width="7"/></svg>
+ <div class="S" id="a_h2" style="top:700px;font-size:150px;font-style:italic"><span class="mk"><i></i>atenção</span></div>
+ <div class="stamp" id="a_st" style="left:200px;top:880px">DE GRAÇA</div>
+</div>
+<div class="sc" id="s1">
+ <div class="S" id="b_h1" style="top:140px;font-size:58px">pra quem sabe</div>
+ <div class="S" id="b_h2" style="top:200px;font-size:140px;font-style:italic"><span class="mk"><i></i>cobrar.</span></div>
+ <div class="cut" id="b_c1" style="left:30px;top:400px;width:360px;height:420px"><img src="vox/celular.jpg" style="object-position:60% 40%"></div>
+ <div class="cut" id="b_c2" style="left:330px;top:600px;width:360px;height:330px"><img src="vox/dinheiro.jpg"></div>
+ <div class="tape" id="b_tp" style="left:150px;top:388px"></div>
+ <svg class="draw" style="left:250px;top:470px" width="300" height="200" viewBox="0 0 300 200"><path id="b_ar" d="M20 30 C120 0 230 30 250 140"/><path id="b_ah" d="M222 120 L252 150 L276 112"/></svg>
+</div>
+<div class="sc" id="s2">
+ <div class="S" id="c_h" style="top:130px;font-size:170px"><span class="mk"><i></i>3 horas</span></div>
+ <div class="cut" id="c_c" style="left:120px;top:330px;width:480px;height:520px;padding:18px"><img src="vox/relogio.jpg" style="object-fit:contain"></div>
+ <div class="tape" id="c_tp" style="left:300px;top:318px"></div>
+ <div class="strip" id="c_sp" style="left:120px;top:880px">por dia, no feed?</div>
+</div>
+<div class="sc" id="s3">
+ <div class="cut" id="d_c" style="left:70px;top:190px;width:580px;height:560px;padding:16px"><img src="vox/calendario.jpg" style="object-fit:contain"></div>
+ <div class="S" id="d_n" style="left:250px;right:auto;top:400px;width:300px;font-size:230px;transform:skewY(-2deg)">1</div>
+ <div class="S" id="d_h" style="top:790px;font-size:96px;font-style:italic"><span class="mk"><i></i>dias por ano</span></div>
+ <div class="stamp" id="d_st" style="left:400px;top:170px;font-size:50px">45 DIAS</div>
+</div>
+<div class="sc" id="s4">
+ <div class="cut" id="e_c1" style="left:40px;top:150px;width:360px;height:300px"><img src="vox/controle.jpg"></div>
+ <div class="strip" id="e_s1" style="left:60px;top:440px">corte de game</div>
+ <div class="cut" id="e_c2" style="left:370px;top:330px;width:310px;height:300px"><img src="vox/morango.jpg"></div>
+ <div class="strip" id="e_s2" style="left:330px;top:620px">novelinha de fruta</div>
+ <div class="cut" id="e_c3" style="left:50px;top:600px;width:320px;height:330px"><img src="vox/microfone.jpg"></div>
+ <div class="strip" id="e_s3" style="left:80px;top:920px">podcast</div>
+ <div class="cut" id="e_c4" style="left:400px;top:740px;width:270px;height:200px;padding:10px"><img src="vox/olho.jpg" style="object-position:50% 58%"></div>
+ <div class="stamp" id="e_st" style="left:330px;top:955px;font-size:40px">VOCÊ ASSISTE</div>
+</div>
+<div class="sc" id="s5">
+ <div class="S" id="f_h1" style="top:140px;font-size:62px">vira</div>
+ <div class="S" id="f_h2" style="top:200px;font-size:150px;font-style:italic"><span class="mk"><i></i>dinheiro.</span></div>
+ <div class="cut" id="f_c" style="left:110px;top:400px;width:500px;height:420px"><img src="vox/dinheiro.jpg"></div>
+ <div class="tape" id="f_tp" style="left:310px;top:388px"></div>
+ <div class="stamp" id="f_st" style="left:45px;top:860px;font-size:35px">PRO BOLSO DE QUEM POSTOU</div>
+</div>
+<div class="sc" id="s6">
+ <div class="S" id="g_h" style="top:140px;font-size:70px">e quem postou…</div>
+ <div class="cut" id="g_c" style="left:90px;top:250px;width:540px;height:520px"><img src="vox/capuz.jpg"></div>
+ <div class="strip" id="g_s" style="left:110px;top:800px;font-size:42px">não sabe editar</div>
+ <svg class="draw" style="left:110px;top:796px" width="470" height="60" viewBox="0 0 470 60"><path id="g_x" d="M10 34 C150 22 320 40 460 26"/></svg>
+ <div class="stamp" id="g_st" style="left:370px;top:275px;font-size:50px">SEM ROSTO</div>
+</div>
+<div class="sc" id="s7">
+ <div class="S" id="h_h1" style="top:140px;font-size:62px">deixou</div>
+ <div class="S" id="h_h2" style="top:200px;font-size:190px;font-style:italic"><span class="mk"><i></i>a IA</span></div>
+ <div class="cut" id="h_c" style="left:70px;top:420px;width:580px;height:420px"><img src="vox/robo.jpg"></div>
+ <div class="strip" id="h_s" style="left:110px;top:860px;font-size:38px">fazer a parte difícil.</div>
+</div>
+<div class="sc" id="s8">
+ <div class="S" id="i_h" style="top:130px;font-size:72px;font-style:italic"><span class="mk"><i></i>formato viral</span></div>
+ <div class="cut" id="i_c" style="left:130px;top:260px;width:460px;height:500px"><img src="vox/globo.jpg"></div>
+ <div class="strip" id="i_s1" style="left:50px;top:300px">LÁ FORA</div>
+ <div class="strip" id="i_s2" style="left:450px;top:770px">AQUI</div>
+ <svg class="draw" style="left:150px;top:350px" width="380" height="440" viewBox="0 0 380 440"><path id="i_ar" d="M20 10 C260 0 380 200 330 400" stroke-dasharray="1 0"/><path id="i_ah" d="M300 370 L330 410 L362 368"/></svg>
+ <div class="stamp" id="i_st" style="left:60px;top:860px;font-size:46px">ESTOURA PRIMEIRO</div>
+</div>
+<div class="sc" id="s9">
+ <div class="S" id="j_h" style="top:140px;font-size:120px;font-style:italic"><span class="mk"><i></i>chega antes</span></div>
+ <div class="cut" id="j_c" style="left:150px;top:310px;width:420px;height:500px"><img src="vox/cronometro.jpg" style="object-fit:contain"></div>
+ <div class="stamp" id="j_st" style="left:95px;top:840px;font-size:46px">FICA COM AS VIEWS</div>
+</div>
+<div class="sc" id="s10">
+ <div class="S" id="k_h" style="top:130px;font-size:110px;font-style:italic"><span class="mk"><i></i>teste grátis</span></div>
+ <div class="cut" id="k_c" style="left:30px;top:290px;width:400px;height:520px"><img src="vox/prancheta.jpg"></div>
+ <div class="note" id="k_n" style="left:290px;top:520px;width:400px">&nbsp;&nbsp;&nbsp;&nbsp;grátis<br>&nbsp;&nbsp;&nbsp;&nbsp;7 perguntas<br>&nbsp;&nbsp;&nbsp;&nbsp;2 minutos</div>
+ <svg class="draw" style="left:300px;top:550px" width="60" height="220" viewBox="0 0 60 220"><path id="k_k1" d="M6 24 L22 42 L52 4"/><path id="k_k2" d="M6 92 L22 110 L52 72"/><path id="k_k3" d="M6 160 L22 178 L52 140"/></svg>
+</div>
+<div class="sc" id="s11">
+ <div class="S" id="l_h1" style="top:140px;font-size:62px">qual formato viral</div>
+ <div class="S" id="l_h2" style="top:200px;font-size:150px;font-style:italic"><span class="mk"><i></i>é o seu?</span></div>
+ <div class="cut" id="l_c1" style="left:30px;top:400px;width:250px;height:220px;padding:10px"><img src="vox/controle.jpg"></div>
+ <div class="cut" id="l_c2" style="left:440px;top:390px;width:250px;height:230px;padding:10px"><img src="vox/morango.jpg"></div>
+ <div class="cut" id="l_c3" style="left:235px;top:520px;width:250px;height:250px;padding:10px"><img src="vox/microfone.jpg"></div>
+ <div class="strip" id="l_s" style="left:40px;top:810px;font-size:27px">TESTE GRÁTIS · 7 PERGUNTAS · 2 MIN</div>
+ <svg class="draw" style="left:320px;top:880px" width="80" height="170" viewBox="0 0 80 170"><path id="l_ar" d="M40 6 C30 60 50 110 40 160"/><path id="l_ah" d="M12 128 L40 162 L68 128"/></svg>
+</div>
+
+<div id="wipe"></div>
+<canvas id="noise" width="360" height="640"></canvas><div id="vig"></div>
+<div id="cap"></div>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const K=(t,a,d)=>cl((t-a)/d);
+const LN=[[0.15,2.68,"Todo dia você dá sua [atenção] de graça..."],[2.83,1.68,"pra quem sabe [cobrar] por ela."],[4.51,1.96,"Três horas por dia no [feed?]"],[6.47,2.1,"São [quarenta e cinco dias] por ano."],
+[8.57,5.18,"Cada corte de [game,] cada [novelinha de fruta,] cada trecho de [podcast] que você assiste..."],[13.75,2.47,"vira [dinheiro.] Pro bolso de quem postou."],[16.22,3.17,"E quem postou não sabe [editar.] Nem mostra o [rosto.]"],[19.39,2.31,"Deixou a [IA] fazer a parte difícil."],
+[21.7,3.97,"Todo formato viral estoura [lá fora] primeiro. Depois chega [aqui.]"],[25.67,2.03,"Quem chega antes fica com as [views.]"],[27.7,3.38,"Faz o [teste gratuito:] sete perguntas, dois minutos."],[31.08,3.76,"E descobre qual [formato viral] é o seu. Toca no botão abaixo."]];
+window.END=35.3;
+const W=[];LN.forEach(([st,du,tx],li)=>{let key=false;const toks=[];tx.split(' ').forEach(w=>{let k=key;if(w.startsWith('[')){k=true;key=true;w=w.slice(1)}if(w.includes(']')){w=w.replace(']','');toks.push({w,k:true});key=false;return}toks.push({w,k})});
+ const end=st+du*.9;const wt=toks.map(x=>x.w.length+2);const tot=wt.reduce((a,b)=>a+b,0);let a=st;toks.forEach((x,i)=>{x.s=a;a+=(end-st)*wt[i]/tot;x.line=li;W.push(x)})});
+const TW=(l,i)=>W.filter(x=>x.line==l)[i].s;
+// blocos de legenda (ate 5 palavras, quebra na pontuacao)
+const CH=[];LN.forEach((_,li)=>{const ws=W.filter(x=>x.line==li);let sen=[],g=[];ws.forEach((x,i)=>{g.push(x);if(i==ws.length-1||/[.:?]$/.test(x.w)){sen.push(g);g=[]}});
+ sen.forEach(g=>{if(g.length<=7){CH.push(g);return}const parts=Math.ceil(g.length/6),n=Math.ceil(g.length/parts);for(let i=0;i<g.length;i+=n)CH.push(g.slice(i,i+n))})});
+let sd=5;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+$('cols').textContent='o feed nunca dorme e cada minuto de atencao vira receita para quem publica o video certo na hora certa enquanto o resto apenas assiste '.repeat(60);
+function torn(el,amp=1.6,n=22){const p=[];const j=()=>(r()*amp).toFixed(2);for(let i=0;i<=n;i++)p.push(`${(i*100/n).toFixed(1)}% ${j()}%`);for(let i=0;i<=n;i++)p.push(`${100-j()}% ${(i*100/n).toFixed(1)}%`);for(let i=n;i>=0;i--)p.push(`${(i*100/n).toFixed(1)}% ${100-j()}%`);for(let i=n;i>=0;i--)p.push(`${j()}% ${(i*100/n).toFixed(1)}%`);el.style.clipPath=`polygon(${p.join(',')})`}
+document.querySelectorAll('.cut,.strip,.note').forEach(e=>torn(e,e.classList.contains('cut')?1.6:3));
+(()=>{const p=[];for(let i=0;i<=40;i++)p.push(`${(r()*6).toFixed(1)}% ${(i*2.5)}%`);p.push('100% 100%','100% 0');$('wipe').style.clipPath=`polygon(${p.join(',')})`})();
+const nc=$('noise').getContext('2d');const NZ=[];for(let n=0;n<3;n++){const id=nc.createImageData(360,640);for(let i=0;i<id.data.length;i+=4){const v=200+r()*55;id.data[i]=v;id.data[i+1]=v*.96;id.data[i+2]=v*.9;id.data[i+3]=255}NZ.push(id)}
+const PL={};document.querySelectorAll('svg.draw path').forEach(p=>{const l=p.getTotalLength();PL[p.id]=l;p.style.strokeDasharray=l;p.style.strokeDashoffset=l});
+const draw=(id,k)=>{$(id).style.strokeDashoffset=(PL[id]*(1-cl(k))).toFixed(1)};
+const boil=(t,s)=>{const f=Math.floor(t*8);const x=Math.sin(f*12.9898+s)*43758.5453;return (x-Math.floor(x))-.5};
+const slap=(id,t,a,rot)=>{const el=$(id);const k=back(K(t,a,.38));el.style.opacity=t>=a?1:0;el.style.transform=`translate3d(0,${((1-k)*-30).toFixed(1)}px,0) rotate(${(rot+(1-k)*8+boil(t,rot)*.6).toFixed(2)}deg) scale(${(1.25-.25*k).toFixed(3)})`};
+const mk=(id,t,a)=>{const i=$(id).querySelector('i');if(i)i.style.transform=`scaleX(${eio(K(t,a,.3)).toFixed(3)}) rotate(-1.5deg)`};
+const fade=(id,t,a)=>{const el=$(id);const k=ease(K(t,a,.3));el.style.opacity=k;el.style.transform=`translate3d(0,${((1-k)*24).toFixed(1)}px,0)`};
+const head=(id,t,a)=>{fade(id,t,a-.06);mk(id,t,a+.1)};
+const stamp=(id,t,a,rot)=>{const el=$(id);const k=K(t,a,.16);el.style.opacity=t>=a?1:0;el.style.transform=`rotate(${rot}deg) scale(${(1+1.8*(1-ease(k))).toFixed(3)})`};
+const BOOM=[];const st=(id,t,a,rot)=>{stamp(id,t,a,rot)};
+// cenas: [inicio, transicao de entrada, animacao]
+const SC=[
+ [0.15,'none',t=>{fade('a_h1',t,TW(0,0));slap('a_c',t,.25,-2);draw('a_o',K(t,TW(0,5),.45));head('a_h2',t,TW(0,5));st('a_st',t,TW(0,7),-9)}],
+ [2.83,'pan',t=>{fade('b_h1',t,TW(1,0));head('b_h2',t,TW(1,3));slap('b_c1',t,2.88,-5);slap('b_tp',t,3.05,-4);slap('b_c2',t,TW(1,3),4);draw('b_ar',K(t,TW(1,3)+.15,.35));draw('b_ah',K(t,TW(1,3)+.45,.15))}],
+ [4.51,'pan',t=>{head('c_h',t,TW(2,0));slap('c_c',t,4.56,0);$('c_c').querySelector('img').style.transform=`rotate(${(Math.sin(t*55)*2.2*cl((t-4.9)*3)*cl((6.2-t)*3)).toFixed(2)}deg)`;slap('c_tp',t,4.7,3);slap('c_sp',t,TW(2,3),-2)}],
+ [6.47,'pan',t=>{slap('d_c',t,6.52,-1);const n=Math.max(1,Math.round(45*eio(K(t,6.7,1.0))));$('d_n').textContent=n;$('d_n').style.opacity=t>6.65?1:0;head('d_h',t,7.45);st('d_st',t,7.7,12)}],
+ [8.57,'wipe',t=>{slap('e_c1',t,TW(4,1),-5);slap('e_s1',t,TW(4,3),-3);slap('e_c2',t,TW(4,5),4);slap('e_s2',t,TW(4,7),3);slap('e_c3',t,TW(4,9),-3);slap('e_s3',t,TW(4,11),-2);slap('e_c4',t,TW(4,13),5);st('e_st',t,TW(4,14),-8)}],
+ [13.75,'pan',t=>{fade('f_h1',t,TW(5,0));head('f_h2',t,TW(5,1));slap('f_c',t,13.8,2);slap('f_tp',t,13.95,-3);st('f_st',t,TW(5,3),-5)}],
+ [16.22,'wipe',t=>{fade('g_h',t,TW(6,0));slap('g_c',t,16.3,-2);slap('g_s',t,TW(6,3),-2);draw('g_x',K(t,TW(6,5)+.05,.3));st('g_st',t,TW(6,9),10)}],
+ [19.39,'pan',t=>{fade('h_h1',t,TW(7,0));head('h_h2',t,TW(7,2));slap('h_c',t,TW(7,2)+.05,-2);slap('h_s',t,TW(7,4),2)}],
+ [21.7,'wipe',t=>{head('i_h',t,TW(8,1));slap('i_c',t,21.8,0);$('i_c').querySelector('img').style.transform=`rotate(${(t*8%360).toFixed(1)}deg)`;slap('i_s1',t,TW(8,4),-4);draw('i_ar',K(t,TW(8,7),.6));draw('i_ah',K(t,TW(8,7)+.55,.15));slap('i_s2',t,TW(8,9),3);st('i_st',t,TW(8,6),-4)}],
+ [25.67,'pan',t=>{head('j_h',t,TW(9,1));slap('j_c',t,25.72,2);st('j_st',t,TW(9,5),-6)}],
+ [27.7,'wipe',t=>{head('k_h',t,TW(10,2));slap('k_c',t,27.8,-3);slap('k_n',t,TW(10,2)+.1,3);draw('k_k1',K(t,TW(10,3),.2));draw('k_k2',K(t,TW(10,5),.2));draw('k_k3',K(t,TW(10,7),.2))}],
+ [31.08,'pan',t=>{fade('l_h1',t,TW(11,2));head('l_h2',t,TW(11,5));slap('l_c1',t,TW(11,3),-8);slap('l_c2',t,TW(11,3)+.15,6);slap('l_c3',t,TW(11,4),2);slap('l_s',t,TW(11,8),-1.5);draw('l_ar',K(t,TW(11,9),.35));draw('l_ah',K(t,TW(11,10),.15));
+   if(t>TW(11,11))$('l_ar').parentNode.style.transform=`translate3d(0,${(Math.abs(Math.sin((t-TW(11,11))*6))*16).toFixed(1)}px,0)`}]];
+// sons
+const stamps=[TW(0,7),7.7,TW(4,14),TW(5,3),TW(6,9),TW(8,6),TW(9,5)];
+window.SFX={whoosh:SC.slice(1).map(s=>+(s[0]-.2).toFixed(2)),boom:stamps.map(x=>+x.toFixed(2))};
+window.render=function(t){
+ $('cols').style.transform=`translate3d(${(-t*6%300).toFixed(1)}px,${(-t*10%400).toFixed(1)}px,0)`;
+ let wx=null;
+ SC.forEach((s,i)=>{const a=s[0],b=i<SC.length-1?SC[i+1][0]:END+1;const tin=s[1],tout=i<SC.length-1?SC[i+1][1]:'none';
+  const el=$('s'+i);const pre=tin=='pan'?.22:0,post=tout=='pan'?.25:0;
+  if(t<a-pre||t>=b+post){el.style.display='none';return}el.style.display='block';
+  let x=0;if(tin=='pan')x+=720*(1-eio(K(t,a-.22,.45)));if(tout=='pan')x-=720*eio(K(t,b-.22,.45));
+  const lt=t-a;el.style.transform=`translate3d(${x.toFixed(1)}px,${(-lt*4).toFixed(1)}px,0) scale(${(1+lt*.012).toFixed(4)})`;
+  s[2](t);
+  if(tin=='wipe'){const k=K(t,a-.28,.56);if(k>0&&k<1)wx=720-eio(k)*1700}});
+ SC.forEach((s,i)=>{if(s[1]=='wipe'){const k=K(t,s[0]-.28,.56);if(k>0&&k<1)wx=720-eio(k)*1700}});
+ $('wipe').style.display=wx===null?'none':'block';if(wx!==null)$('wipe').style.left=wx+'px';
+ // legenda
+ let ci=-1;CH.forEach((c,i)=>{if(t>=c[0].s-.03)ci=i});const cap=$('cap');
+ if(cap.dataset.c!=ci){cap.dataset.c=ci;cap.innerHTML=ci<0?'':CH[ci].map(x=>`<span${x.k?' class="k"':''}>${x.w}</span>`).join('')}
+ if(ci>=0){const c=CH[ci];const last=c[c.length-1];const nx=CH[ci+1];const fo=(!nx||nx[0].line!=last.line)&&t>last.s+1.1?1-K(t,last.s+1.1,.2):1;
+  [...cap.children].forEach((s,i)=>{const k=ease(K(t,c[i].s,.12));s.style.opacity=(k*fo).toFixed(3);s.style.transform=`translate3d(0,${((1-k)*10).toFixed(1)}px,0)`})}
+ nc.putImageData(NZ[Math.floor(t*8)%3],0,0);
+ return Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?null:i.decode().catch(()=>{}))])};
+render(0);
+</script></body></html>
