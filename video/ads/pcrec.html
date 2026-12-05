@@ -90,7 +90,7 @@ function hom(src,dst){const A=[],B=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,
  const n=8;for(let i=0;i<n;i++){let p=i;for(let j=i+1;j<n;j++)if(Math.abs(A[j][i])>Math.abs(A[p][i]))p=j;[A[i],A[p]]=[A[p],A[i]];[B[i],B[p]]=[B[p],B[i]];for(let j=i+1;j<n;j++){const f=A[j][i]/A[i][i];for(let k=i;k<n;k++)A[j][k]-=f*A[i][k];B[j]-=f*B[i]}}
  const h=new Array(n);for(let i=n-1;i>=0;i--){let s=B[i];for(let k=i+1;k<n;k++)s-=A[i][k]*h[k];h[i]=s/A[i][i]}
  return [h[0],h[3],0,h[6],h[1],h[4],0,h[7],0,0,1,0,h[2],h[5],0,1]}
-const QD=[[18,346],[937,429],[917,946],[65,1009]];
+const QD=[[19,345],[937,428],[918,945],[66,1008]];
 $('scrw').style.transform=`matrix3d(${hom([[0,0],[1600,0],[1600,1000],[0,1000]],QD).join(',')})`;
 const W=(s)=>s.split(' ').map(w=>w.startsWith('*')?`<span class="w"><span><em>${w.replace(/\*/g,'').replace(/_/g,' ')}</em></span></span>`:w=='|'?'<br>':`<span class="w"><span>${w}</span></span>`).join(' ');
 $('h1').innerHTML=W('corta a | live inteira | *sozinha.*');$('h4').innerHTML=W('corte *pronto.*');$('h5').innerHTML=W('quer fazer | *igual?*');
