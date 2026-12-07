@@ -1,0 +1,79 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Estilo Edicao</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050505;font-family:Montserrat,sans-serif}
+#room{position:absolute;inset:-60px;background:radial-gradient(ellipse at 50% 46%,#2a2622 0,#121110 38%,#060606 75%)}
+#cam{position:absolute;inset:0;transform-origin:50% 45%}
+#lap{position:absolute;left:30px;top:470px;width:1020px;height:680px;border-radius:26px;background:#0d0d0d;padding:22px;box-sizing:border-box;box-shadow:0 0 140px rgba(255,240,225,.28),0 0 0 3px #1c1c1c}
+#scr{position:relative;width:100%;height:100%;border-radius:8px;overflow:hidden;background:#F1EEE9}
+#kb{position:absolute;left:-40px;right:-40px;top:1150px;height:560px;background:linear-gradient(#1f1d1b,#0b0a0a);transform:perspective(900px) rotateX(58deg);transform-origin:top;border-radius:20px;
+ background-image:repeating-linear-gradient(90deg,transparent 0 62px,rgba(0,0,0,.55) 62px 70px),repeating-linear-gradient(0deg,transparent 0 62px,rgba(0,0,0,.55) 62px 70px),linear-gradient(#262321,#121110)}
+#desk{position:absolute;left:-60px;right:-60px;top:1600px;bottom:-60px;background:linear-gradient(#17120e,#070505)}
+#in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-origin:50% 50%}
+#txt{text-align:center;padding:0 50px;font-weight:900;color:#262626;line-height:1.02;letter-spacing:-1px;text-transform:uppercase}
+#txt .w{display:inline-block;margin:0 .14em}
+#txt .w.r{color:#E3141B}
+#txt i{font-style:normal;display:inline-block}
+#dots{margin-top:26px;height:14px;width:420px;background:radial-gradient(circle,#E3141B 5px,transparent 6px) 0 0/30px 14px repeat-x;opacity:0}
+#ic{position:absolute;right:46px;top:34px;font-size:120px;opacity:0}
+#list{position:absolute;left:90px;top:60px;right:60px;display:none}
+.li{display:flex;align-items:center;gap:24px;font:900 54px Montserrat;color:#262626;margin:14px 0;text-transform:uppercase;opacity:0}
+.li b{width:62px;height:62px;border-radius:14px;background:#E3141B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;flex:none}
+#flash{position:absolute;inset:0;background:#E3141B;opacity:0;pointer-events:none}
+#follow{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);display:none;font:900 46px Montserrat;color:#fff;background:#E3141B;padding:18px 60px;border-radius:16px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.6) 100%);pointer-events:none}
+</style></head><body>
+<div id="room"></div>
+<div id="cam"><div id="desk"></div><div id="kb"></div>
+<div id="lap"><div id="scr"><div id="in"><div id="txt"></div><div id="dots"></div></div><div id="list"></div><div id="ic"></div><div id="follow">SEGUIR</div><div id="flash"></div></div></div></div>
+<div id="vig"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const TM=Q.get('tm')?JSON.parse(Q.get('tm')):{"L":[[0.15,1.55],[1.95,1.51],[3.71,1.68],[5.64,3.39],[9.28,5.07],[14.6,3.1],[17.96,2.72],[20.93,5.1],[26.28,3.75],[30.27,4.26]],"END":35.53};
+const L=TM.L;window.END=TM.END;
+const LT=["Ha ha ha ha!","Fica aí, rolando o Instagram...","Enquanto isso, eu tô dormindo.","E a IA editou esse vídeo inteiro pra mim. Eu só aprovei.","Tá vendo esse estilo? Esse corte? Esses efeitos? Cada letra entrando no tempo da voz?","Eu nem abri o CapCut. Nem o Premiere. Nada.","Eu só faço o pedido, e o Corte Pronto faz o resto.","Escreve o roteiro, gera a voz, anima cada cena, coloca os efeitos, e me entrega pronto.","Antes, isso era um dia inteiro de edição. Hoje, é um pedido.","Comenta EU QUERO que eu te mando o acesso. Ah, e só mando pra quem me segue."];
+// chunks: [line, nWords, redWords(list of indexes in chunk) , icon, mode]
+const CK=[[0,4,[0,1,2,3],'😈'],
+[1,2,[],''],[1,3,[2],'📱'],
+[2,2,[],''],[2,3,[2],'🌙'],
+[3,4,[2],'🤖'],[3,5,[],''],[3,3,[2],'✅'],
+[4,4,[3],'👀'],[4,2,[1],'✂️'],[4,2,[1],'✨'],[4,3,[1],''],[4,4,[3],'🎙️'],
+[5,5,[4],'❌'],[5,3,[2],'❌'],[5,1,[0],''],
+[6,5,[4],'💬'],[6,7,[2,3],'🔥'],
+[7,3,[],'','list'],[7,3,[],'','list'],[7,3,[],'','list'],[7,3,[],'','list'],[7,4,[],'','list'],
+[8,1,[],'⏳'],[8,7,[3,4],'😩'],[8,1,[0],'⚡'],[8,3,[2],''],
+[9,1,[],''],[9,2,[0,1],'👇'],[9,6,[],''],[9,8,[],'','follow']];
+// word timings per line
+const WT=LT.map((s,i)=>{const w=s.split(/\s+/);const tot=w.reduce((a,x)=>a+x.length+1.5,0);let acc=0;return w.map(x=>{const st=L[i][0]+acc/tot*L[i][1];acc+=x.length+1.5;return{w:x,s:st,e:L[i][0]+acc/tot*L[i][1]}})});
+const C=[];{let li=-1,p=0;for(const c of CK){if(c[0]!=li){li=c[0];p=0}C.push({l:c[0],ws:WT[c[0]].slice(p,p+c[1]),red:c[2],ic:c[3],mode:c[4]});p+=c[1]}}
+C.forEach((c,i)=>{c.s=c.ws[0].s-.06;});
+const $=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));
+const LIST=['📝 Roteiro','🎙️ Voz','🎬 Animação','🔊 Efeitos','🚀 Pronto'];
+window.render=function(t){
+ let ci=0;for(let k=0;k<C.length;k++)if(t>=C[k].s)ci=k;const c=C[ci];const lt=t-c.s;
+ // camera handheld
+ $('cam').style.transform=`translate(${Math.sin(t*1.3)*6}px,${Math.cos(t*1.1)*5}px) scale(${1.0+0.02*Math.sin(t*.4)})`;
+ // zoom snap
+ const zs=1+.22*Math.pow(1-cl(lt/.16),2);const rot=(ci%2?1:-1)*1.2*(1-cl(lt/.16));
+ $('in').style.transform=`scale(${zs}) rotate(${rot}deg)`;
+ // flash at line start
+ const ls=L[c.l][0]-.06;const fd=t-ls;$('flash').style.opacity=fd>=0&&fd<.12&&c.ws[0]===WT[c.l][0]?.85*(1-fd/.12):0;
+ // laugh pulse
+ if(c.l==0)$('in').style.transform+=` scale(${1+.06*Math.abs(Math.sin(t*14))})`;
+ const lm=c.mode=='list';
+ $('list').style.display=lm?'block':'none';$('in').style.display=lm?'none':'flex';
+ if(lm){let first=C.findIndex(x=>x.mode=='list');let h='';for(let k=first;k<=ci;k++){const d=t-C[k].s;h+=`<div class="li" style="opacity:${cl(d/.1)};transform:translateX(${(1-cl(d/.15))*-80}px)"><b>✓</b>${LIST[k-first]}</div>`}$('list').innerHTML=h;}
+ else{
+  const n=c.ws.reduce((a,o)=>a+o.w.length,0);const fs=c.mode=='follow'?64:n<=8?150:n<=14?112:n<=22?92:78;
+  let h='';c.ws.forEach((o,wi)=>{const L2=o.w.length;const dur=Math.max(.12,(o.e-o.s)*.7);let s='';
+   for(let k=0;k<L2;k++){const lt2=t-(o.s+dur*k/L2);const v=lt2>=0;const sc=v?1+.6*(1-cl(lt2/.08)):1;s+=`<i style="opacity:${v?1:0};transform:scale(${sc})">${o.w[k]}</i>`}
+   h+=`<span class="w ${c.red.includes(wi)?'r':''}">${s}</span>`});
+  $('txt').innerHTML=h;$('txt').style.fontSize=fs+'px';
+  $('dots').style.opacity=c.red.length&&c.mode!='follow'?cl((lt-.2)/.2):0;$('dots').style.width=(420*cl((lt-.2)/.4))+'px';
+ }
+ const ic=$('ic');if(c.ic){const d=lt-.1;ic.textContent=c.ic;ic.style.opacity=cl(d/.08);ic.style.transform=`scale(${d<0?0:1+.5*Math.exp(-d*10)*Math.cos(d*25)}) rotate(${12*Math.sin(t*3)}deg)`}else ic.style.opacity=0;
+ const fb=$('follow');if(c.mode=='follow'){fb.style.display='block';const d=t-(c.ws[7]?c.ws[7].s:c.s+1);fb.textContent=d>0.25?'SEGUINDO ✓':'SEGUIR';fb.style.background=d>.25?'#262626':'#E3141B';fb.style.transform=`translateX(-50%) scale(${d>0&&d<.25?1-.15*Math.sin(d/.25*Math.PI):1})`}else fb.style.display='none';
+};
+window.CHUNKS=()=>C.map(c=>+c.s.toFixed(2));
+render(0);
+</script></body></html>
