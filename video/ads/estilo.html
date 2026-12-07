@@ -29,12 +29,12 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050505
 <div id="vig"></div>
 <script>
 const Q=new URLSearchParams(location.search);
-const TM=Q.get('tm')?JSON.parse(Q.get('tm')):{"L":[[0.15,1.55],[1.95,1.51],[3.71,1.68],[5.64,3.39],[9.28,5.07],[14.6,3.1],[17.96,2.72],[20.93,5.1],[26.28,3.75],[30.27,4.26]],"END":35.53};
+const TM=Q.get('tm')?JSON.parse(Q.get('tm')):{"L": [[0.15, 1.55], [1.95, 2.31], [4.5, 1.68], [6.43, 3.39], [10.07, 5.07], [15.4, 3.1], [18.75, 2.72], [21.72, 5.1], [27.07, 3.75], [31.07, 4.26]], "END": 36.33};
 const L=TM.L;window.END=TM.END;
-const LT=["Ha ha ha ha!","Fica aí, rolando o Instagram...","Enquanto isso, eu tô dormindo.","E a IA editou esse vídeo inteiro pra mim. Eu só aprovei.","Tá vendo esse estilo? Esse corte? Esses efeitos? Cada letra entrando no tempo da voz?","Eu nem abri o CapCut. Nem o Premiere. Nada.","Eu só faço o pedido, e o Corte Pronto faz o resto.","Escreve o roteiro, gera a voz, anima cada cena, coloca os efeitos, e me entrega pronto.","Antes, isso era um dia inteiro de edição. Hoje, é um pedido.","Comenta EU QUERO que eu te mando o acesso. Ah, e só mando pra quem me segue."];
+const LT=["Ha ha ha ha!","Fica aí, rolando essa bosta de Instagram...","Enquanto isso, eu tô dormindo.","E a IA editou esse vídeo inteiro pra mim. Eu só aprovei.","Tá vendo esse estilo? Esse corte? Esses efeitos? Cada letra entrando no tempo da voz?","Eu nem abri o CapCut. Nem o Premiere. Nada.","Eu só faço o pedido, e o Corte Pronto faz o resto.","Escreve o roteiro, gera a voz, anima cada cena, coloca os efeitos, e me entrega pronto.","Antes, isso era um dia inteiro de edição. Hoje, é um pedido.","Comenta EU QUERO que eu te mando o acesso. Ah, e só mando pra quem me segue."];
 // chunks: [line, nWords, redWords(list of indexes in chunk) , icon, mode]
 const CK=[[0,4,[0,1,2,3],'😈'],
-[1,2,[],''],[1,3,[2],'📱'],
+[1,2,[],''],[1,5,[2,4],'📱'],
 [2,2,[],''],[2,3,[2],'🌙'],
 [3,4,[2],'🤖'],[3,5,[],''],[3,3,[2],'✅'],
 [4,4,[3],'👀'],[4,2,[1],'✂️'],[4,2,[1],'✨'],[4,3,[1],''],[4,4,[3],'🎙️'],
