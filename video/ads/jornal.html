@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Jornal CTA</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700;900&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Roboto Condensed',sans-serif}
+#bg{position:absolute;inset:-40px;background:url(jornal/bg.jpg) center/cover;transform-origin:50% 40%}
+#dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.55))}
+#top{position:absolute;left:0;right:0;top:110px;height:110px;display:flex;align-items:stretch}
+#urg{background:#E3141B;color:#fff;font:900 64px 'Roboto Condensed';padding:0 40px;display:flex;align-items:center;letter-spacing:2px}
+#tt{flex:1;white-space:nowrap;overflow:hidden;background:rgba(255,255,255,.95);color:#0A1A44;font:900 38px 'Roboto Condensed';display:flex;align-items:center;padding:0 30px;text-transform:uppercase}
+#live{position:absolute;right:40px;top:250px;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.6);color:#fff;font:900 36px 'Roboto Condensed';padding:8px 20px;border-radius:8px}
+#live i{width:20px;height:20px;border-radius:50%;background:#E3141B}
+#clock{position:absolute;left:40px;top:250px;color:#fff;font:700 36px 'Roboto Condensed';background:rgba(0,0,0,.6);padding:8px 20px;border-radius:8px}
+#panel{position:absolute;left:70px;top:360px;width:940px;height:760px;border-radius:24px;background:linear-gradient(160deg,#0B1F5C,#06102E);border:4px solid rgba(255,255,255,.85);box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(40,100,255,.35);overflow:hidden}
+#panel .pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;color:#fff}
+.em{font-size:190px;line-height:1}
+.pt{font:900 92px/1.02 Montserrat;text-transform:uppercase;letter-spacing:-2px;margin-top:20px}
+.pt b{color:#FFC21A}
+.ps{font:700 44px 'Roboto Condensed';color:#9DB6FF;margin-top:18px;text-transform:uppercase;letter-spacing:2px}
+.tl{width:820px;height:90px;background:#13265E;border-radius:12px;position:relative;margin-top:40px;overflow:hidden}
+.tl i{position:absolute;top:0;bottom:0;width:60px;background:#FFC21A;border-radius:6px}
+.tl u{position:absolute;top:0;bottom:0;width:4px;background:#E3141B}
+.pls{display:flex;gap:20px;margin-top:40px}
+.pls span{font:900 44px Montserrat;padding:18px 28px;border-radius:18px;background:#fff;color:#0A1A44}
+#lt{position:absolute;left:0;right:0;top:1170px}
+#ltl{display:inline-block;margin-left:40px;background:#E3141B;color:#fff;font:900 38px 'Roboto Condensed';padding:8px 24px;letter-spacing:2px}
+#lth{margin:0 40px;background:#fff;color:#0A1A44;font:900 66px/1.05 'Roboto Condensed';padding:20px 28px;text-transform:uppercase;border-left:16px solid #E3141B}
+#cap{position:absolute;left:50px;right:50px;top:1440px;text-align:center;font:900 62px/1.15 Montserrat;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke;text-shadow:0 5px 0 #000}
+#cap span{display:inline-block;margin:0 .12em}#cap .on{color:#FFC21A}
+#tick{position:absolute;left:0;right:0;bottom:130px;height:84px;background:#0A1A44;display:flex;align-items:center;overflow:hidden;border-top:5px solid #E3141B}
+#tk0{background:#FFC21A;color:#0A1A44;font:900 40px 'Roboto Condensed';height:100%;display:flex;align-items:center;padding:0 24px;z-index:2;position:relative}
+#tk{white-space:nowrap;color:#fff;font:700 42px 'Roboto Condensed';text-transform:uppercase;position:absolute;left:0}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="bg"></div><div id="dim"></div>
+<div id="top"><div id="urg">URGENTE</div><div id="tt">Plantão da Inteligência Artificial</div></div>
+<div id="clock">21:00</div><div id="live"><i></i>AO VIVO</div>
+<div id="panel"></div>
+<div id="lt"><div id="ltl">CORTE PRONTO</div><div id="lth"></div></div>
+<div id="cap"></div>
+<div id="tick"><div id="tk0">ÚLTIMAS</div><div id="tk"></div></div>
+<div id="fl"></div>
+<script>
+const Q=new URLSearchParams(location.search);const TM=JSON.parse(Q.get('tm'));const L=TM.L;window.END=TM.END;
+const VO=["Urgente: a edição de vídeo acabou de mudar.","Uma skill do Claude chamada Corte Pronto está editando vídeos sozinha.","Ela assiste a live inteira, encontra os melhores momentos e corta em pé.","Depois legenda palavra por palavra e deixa pronto pro Reels, TikTok e Shorts.","Quem cria conteúdo já está trocando horas de edição por um único pedido.","Quer essa skill no seu Claude? Comenta CORTE que eu te mando."];
+const LH=["A edição de vídeo acabou de mudar","IA do Claude edita vídeos sozinha","Live inteira vira cortes em pé","Pronto pra Reels, TikTok e Shorts","Horas de edição viram 1 pedido","Comenta CORTE e receba a skill"];
+const PG=[`<div class="em">🚨</div><div class="pt">a edição<br>de vídeo<br><b>mudou</b></div>`,
+`<div class="em">🤖</div><div class="pt">claude +<br><b>corte pronto</b></div><div class="ps">edita sozinha</div>`,
+`<div class="ps">live de 3h analisada</div><div class="tl"><i style="left:80px"></i><i style="left:300px"></i><i style="left:520px"></i><i style="left:700px"></i><u></u></div><div class="pt" style="font-size:80px"><b>melhores</b><br>momentos ✂️</div>`,
+`<div class="em">💬</div><div class="pt" style="font-size:76px">legenda<br><b>palavra por palavra</b></div><div class="pls"><span>Reels</span><span>TikTok</span><span>Shorts</span></div>`,
+`<div class="pt" style="font-size:120px">3h <b>→</b> 1</div><div class="ps">horas de edição → um pedido</div><div class="em" style="margin-top:30px">⏱️</div>`,
+`<div class="ps">comente</div><div class="pt" style="font-size:170px"><b>CORTE</b></div><div class="ps">e receba a skill do claude 👇</div>`];
+$=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));const sp=d=>d<0?0:1-Math.exp(-d*9)*Math.cos(d*16);
+$('panel').innerHTML=PG.map((h,i)=>`<div class="pg" id="p${i}">${h}</div>`).join('');
+$('tk').textContent=('Skill do Claude edita vídeos sozinha  •  Corte Pronto: corte, legenda e efeitos automáticos  •  Comenta CORTE pra receber  •  ').repeat(4);
+const WT=VO.map((s,i)=>{const w=s.split(/\s+/);const tot=w.reduce((a,x)=>a+x.length+1.5,0);let acc=0;return w.map(x=>{const st=L[i][0]+acc/tot*L[i][1];acc+=x.length+1.5;return{w:x,s:st}})});
+const S0=L.map((l,i)=>i==0?0:l[0]-.12);let cur=-1;
+window.render=function(t){
+ let si=0;S0.forEach((s,i)=>{if(t>=s)si=i});const d=t-S0[si];
+ $('bg').style.transform=`scale(${1.05+t*.004}) translate(${Math.sin(t*.5)*6}px,0)`;
+ PG.forEach((_,i)=>{const e=$('p'+i);if(i!=si){e.style.opacity=0;return}e.style.opacity=1;const k=cl(d/.3);e.style.transform=`translateX(${(1-(1-Math.pow(1-k,3)))*600}px)`;
+  [...e.children].forEach((c,j)=>{const q=sp(d-.15-j*.12);c.style.transform=`scale(${q})`});
+  e.querySelectorAll('.tl i').forEach((x,j)=>x.style.opacity=d>.6+j*.25?1:.15);const u=e.querySelector('.tl u');if(u)u.style.left=(cl(d/2.8)*816)+'px';});
+ $('fl').style.opacity=d<.1&&si>0?.5*(1-d/.1):0;
+ $('urg').style.background=Math.floor(t*2)%2?'#B00E14':'#E3141B';
+ $('live').querySelector('i').style.opacity=Math.floor(t*2)%2?.3:1;
+ if(si!=cur){cur=si;$('lth').textContent=LH[si]}
+ const lk=cl(d/.25);$('lth').style.transform=`translateX(${(1-lk)*-1100}px)`;$('lth').style.clipPath=`inset(0 ${(1-lk)*100}% 0 0)`;
+ $('tk').style.transform=`translateX(${220-((t*160)%2400)}px)`;
+ const ws=WT[si];let wi=0;ws.forEach((o,i)=>{if(t>=o.s)wi=i});const g=Math.floor(wi/4)*4;
+ $('cap').innerHTML=t<L[si][0]-.05?'':ws.slice(g,g+4).map((o,i)=>`<span class="${g+i==wi?'on':''}">${o.w}</span>`).join(' ');
+ $('panel').style.transform=`translateY(${Math.sin(t*1.2)*4}px)`;
+};
+render(0);
+</script></body></html>

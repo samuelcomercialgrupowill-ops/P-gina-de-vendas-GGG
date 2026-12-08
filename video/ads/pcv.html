@@ -106,7 +106,14 @@ const CF={
     {ty:'num',lb:'UMA LIVE TEM',from:0,to:14400,suf:'*de_live*',side:'none',fmt:'time'},
     {ty:'hl',lb:'NINGUÉM VÊ TUDO',h:'todo mundo | vê *o_corte.*',side:'phone'},
     {ty:'term',lines:['<b>&gt; /cortar</b>','&gt; live de <s>4h</s> carregada','&gt; corte achado em <s>8s</s>','&gt; legenda + <s>9:16</s>']},
-    {ty:'cta',h:'comenta | *CORTE*',pill:'e começa hoje ↓'}]}}[V];
+    {ty:'cta',h:'comenta | *CORTE*',pill:'e começa hoje ↓'}]},
+4:{pov:'pedi pro Claude cortar minha live e fui dormir 😴',clip:'r1',
+ VO:["Eu pedi pro Claude: [corta essa live.]","Ele assistiu as [três horas] sozinho.","Separou os [melhores momentos,] legendou e deixou em pé.","Enquanto isso, eu tava [dormindo.]","Comenta [CORTE] que eu te mando essa skill."],
+ S:[{ty:'chat',lb:'EU SÓ PEDI',tx:'corta essa live'},
+    {ty:'num',lb:'O CLAUDE ASSISTIU',from:0,to:10800,suf:'*sozinho*',side:'none',fmt:'time'},
+    {ty:'term',lines:['<b>&gt; /corte-pronto</b>','&gt; 7 momentos <s>achados</s>','&gt; legenda palavra por palavra','&gt; formato <s>9:16</s> ✓']},
+    {ty:'hl',lb:'E EU?',h:'tava | *dormindo.*',side:'phone'},
+    {ty:'cta',h:'comenta | *CORTE*',pill:'te mando a skill ↓'}]}}[V];
 const VO=CF.VO;
 window.END=TM.END;
 const BE=window.BEATS||[];const snap=x=>{let b=x,d=.2;BE.forEach(q=>{if(Math.abs(q-x)<d){d=Math.abs(q-x);b=q}});return b};

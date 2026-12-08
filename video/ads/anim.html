@@ -1,0 +1,76 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Anim CTA</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;background:#111}
+#bg{position:absolute;inset:0}
+#rays{position:absolute;left:50%;top:46%;width:3000px;height:3000px;margin:-1500px 0 0 -1500px;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg);border-radius:50%}
+#dots{position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.12) 3px,transparent 4px) 0 0/60px 60px}
+#lb{position:absolute;left:50%;top:150px;transform:translateX(-50%);font:900 44px Montserrat;letter-spacing:.12em;padding:14px 36px;border-radius:999px;background:#111;color:#fff;white-space:nowrap}
+#h{position:absolute;left:60px;right:60px;top:250px;text-align:center;font:900 112px/1.0 Montserrat;color:#fff;text-transform:uppercase;letter-spacing:-2px;text-shadow:0 8px 0 rgba(0,0,0,.25)}
+#h .w{display:inline-block;margin:0 .1em}
+#h .k{color:#111;background:#fff;padding:0 .14em;border-radius:14px;text-shadow:none}
+#m{position:absolute;left:50%;top:760px;width:860px;height:860px;margin-left:-430px;transform-origin:50% 90%}
+#m img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+#chips{position:absolute;left:0;right:0;top:640px;display:flex;justify-content:center;gap:22px;flex-wrap:wrap;padding:0 40px}
+.ch{font:900 46px Montserrat;background:#fff;color:#111;padding:16px 30px;border-radius:22px;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+#stamp{position:absolute;left:50%;top:1000px;font:900 190px Montserrat;color:#E3141B;border:16px solid #E3141B;padding:0 40px;border-radius:30px;transform:translateX(-50%) rotate(-14deg);opacity:0;background:rgba(255,255,255,.85)}
+#cap{position:absolute;left:50px;right:50px;top:1650px;text-align:center;font:900 60px/1.15 Montserrat;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke;text-shadow:0 5px 0 #000}
+#cap span{display:inline-block;margin:0 .12em}
+#cap .on{color:#FFD21A}
+#bub{position:absolute;left:50%;top:560px;transform:translateX(-50%);display:none;align-items:center;gap:22px;background:#fff;border-radius:40px;padding:26px 40px;font:900 70px Montserrat;color:#111;box-shadow:0 14px 0 rgba(0,0,0,.25);white-space:nowrap}
+#bub i{font-style:normal;width:16px;height:70px;background:#FF6A1A;display:inline-block}
+#fl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#logo{position:absolute;left:50%;top:60px;transform:translateX(-50%);font:900 30px Montserrat;color:rgba(255,255,255,.85);letter-spacing:.2em}
+</style></head><body>
+<div id="bg"><div id="rays"></div><div id="dots"></div></div>
+<div id="logo">✂ CORTE PRONTO</div>
+<div id="lb"></div><div id="h"></div><div id="chips"></div>
+<div id="m"><img></div><div id="stamp">ANTES</div>
+<div id="bub"><span id="bt"></span><i></i></div>
+<div id="cap"></div><div id="fl"></div>
+<script>
+const Q=new URLSearchParams(location.search);const V=+(Q.get('v')||3);
+const TM=JSON.parse(Q.get('tm'));const L=TM.L;window.END=TM.END;
+const CF={
+3:{VO:["Você sabia que o Claude pode editar seus vídeos?","Com a skill Corte Pronto, você só cola o link da live.","Ela acha os momentos mais fortes,","corta no formato vertical,","coloca legenda, zoom e efeito sonoro,","e te entrega o corte pronto pra postar.","Comenta CORTE que eu te mando essa skill."],
+S:[{bg:'#FF6A1A',m:'m9',lb:'VOCÊ SABIA?',h:'o *claude* edita | seus vídeos?'},
+{bg:'#2B6BFF',m:'m2',lb:'SKILL CORTE PRONTO',h:'só cola o | *link* da live 🔗'},
+{bg:'#7B3BFF',m:'m3',lb:'PASSO 1',h:'acha os | momentos *mais_fortes* 🔥'},
+{bg:'#FF6A1A',m:'m5',lb:'PASSO 2',h:'corta em | *vertical* ✂️'},
+{bg:'#13B47A',m:'m2',lb:'PASSO 3',h:'e ainda | coloca:',chips:['💬 LEGENDA','🔍 ZOOM','🔊 EFEITOS']},
+{bg:'#FF3B6B',m:'m4',lb:'PASSO 4',h:'corte *pronto* | pra postar 🚀'},
+{bg:'#FF6A1A',m:'m8',lb:'QUER ESSA SKILL?',h:'comenta | *CORTE* 👇',bub:'CORTE'}]},
+5:{VO:["Três horas pra editar um vídeo de trinta segundos?","Isso era antes.","Hoje eu abro o Claude, peço o vídeo, e vou tomar um café.","Quando eu volto, tá pronto: cortado, legendado e com efeitos.","Isso é o Corte Pronto, uma skill que transforma o Claude no seu editor.","Comenta CORTE que eu te mando."],
+S:[{bg:'#3A3F4A',m:'m6',lb:'ANTES 😩',h:'*3_horas* pra | 30 segundos?'},
+{bg:'#3A3F4A',m:'m6',lb:'ANTES 😩',h:'isso era | antes.',stamp:1},
+{bg:'#FF6A1A',m:'m7',lb:'DEPOIS ☕',h:'peço pro *claude* | e vou tomar café'},
+{bg:'#13B47A',m:'m3',lb:'QUANDO EU VOLTO',h:'tá *pronto*',chips:['✂️ CORTADO','💬 LEGENDADO','✨ EFEITOS']},
+{bg:'#2B6BFF',m:'m5',lb:'CORTE PRONTO',h:'o claude vira | *seu_editor*'},
+{bg:'#FF6A1A',m:'m8',lb:'QUER ESSA SKILL?',h:'comenta | *CORTE* 👇',bub:'CORTE'}]}}[V];
+const $=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));
+const sp=(d)=>d<0?0:1-Math.exp(-d*9)*Math.cos(d*18);
+const WT=CF.VO.map((s,i)=>{const w=s.split(/\s+/);const tot=w.reduce((a,x)=>a+x.length+1.5,0);let acc=0;return w.map(x=>{const st=L[i][0]+acc/tot*L[i][1];acc+=x.length+1.5;return{w:x,s:st}})});
+const S0=L.map((l,i)=>i==0?0:l[0]-.12);let cur=-1;
+window.render=function(t){
+ let si=0;S0.forEach((s,i)=>{if(t>=s)si=i});const c=CF.S[si];const d=t-S0[si];
+ if(si!=cur){cur=si;$('bg').style.background=c.bg;$('lb').textContent=c.lb;
+  $('h').innerHTML=c.h.split(' ').map(w=>w=='|'?'<br>':w.startsWith('*')?`<span class="w k">${w.replace(/\*/g,'').replace(/_/g,' ')}</span>`:`<span class="w">${w}</span>`).join(' ');
+  $('m').querySelector('img').src='anim/'+c.m+'.png';
+  $('chips').innerHTML=(c.chips||[]).map(x=>`<div class="ch">${x}</div>`).join('');
+  $('bub').style.display=c.bub?'flex':'none';}
+ $('rays').style.transform=`rotate(${t*12}deg)`;
+ $('fl').style.opacity=si>0&&d<.1?.6*(1-d/.1):0;
+ $('lb').style.transform=`translateX(-50%) scale(${sp(d)})`;
+ [...$('h').querySelectorAll('.w')].forEach((w,i)=>{const k=sp(d-.05-i*.06);w.style.transform=`scale(${k}) rotate(${(1-cl(k))*-8}deg)`;w.style.opacity=cl((d-.05-i*.06)*10)});
+ const mk=sp(d-.1);const hasChips=(c.chips||[]).length;
+ $('m').style.transform=`translateY(${(1-cl(mk))*500+(hasChips?120:0)}px) scale(${(.6+.4*mk)*(hasChips?.85:1)}) rotate(${Math.sin(t*3)*3}deg) scaleY(${1+.03*Math.sin(t*7)})`;
+ [...$('chips').children].forEach((ch,i)=>{const k=sp(d-.5-i*.35);ch.style.transform=`scale(${k})`});
+ const st=$('stamp');if(c.stamp){const k=d-.35;st.style.opacity=k>0?1:0;st.style.transform=`translateX(-50%) rotate(-14deg) scale(${k>0?1+2*Math.exp(-k*14):3})`}else st.style.opacity=0;
+ if(c.bub){const k=d-.4;const txt=c.bub.slice(0,Math.max(0,Math.floor(k/.12)));$('bt').textContent='💬 '+txt;$('bub').style.transform=`translateX(-50%) scale(${sp(d-.25)})`;}
+ // caption: show current line words up to 5 around
+ const li=si;const ws=WT[li];let wi=0;ws.forEach((o,i)=>{if(t>=o.s)wi=i});const g=Math.floor(wi/4)*4;
+ $('cap').innerHTML=t<L[li][0]-.05?'':ws.slice(g,g+4).map((o,i)=>`<span class="${g+i==wi?'on':''}" style="transform:scale(${g+i==wi?1+.15*Math.exp(-(t-o.s)*12):1})">${o.w}</span>`).join(' ');
+};
+render(0);
+</script></body></html>
