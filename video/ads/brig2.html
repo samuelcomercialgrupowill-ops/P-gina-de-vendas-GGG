@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Brigadeiro Dia v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Fredoka,sans-serif}
+.t{position:absolute;left:0;right:0;text-align:center;color:#fff;text-shadow:0 4px 14px rgba(120,30,60,.35)}
+#eq{top:420px;font:700 104px/1.05 Fredoka}
+#card{position:absolute;inset:0;background:#fff;display:none;font-family:Inter,sans-serif}
+#pf{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:620px 390px}
+#av{position:absolute;left:70px;top:300px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#8a4a2a,#3a1a0c 70%);box-shadow:0 0 0 8px #fff,0 0 0 12px #f0a3bd}
+#hn{position:absolute;left:70px;top:200px;font:800 48px Inter;color:#111}
+.st{position:absolute;top:350px;text-align:center;font:800 64px Inter;color:#111}.st small{display:block;font:600 36px Inter;color:#555}
+#nm{position:absolute;left:70px;top:580px;font:800 40px Inter;color:#111}
+#bio{position:absolute;left:70px;top:640px;font:600 36px/1.4 Inter;color:#333}
+#btn{position:absolute;left:70px;right:70px;top:800px;height:96px;border-radius:20px;background:#0095F6;color:#fff;font:800 40px Inter;display:flex;align-items:center;justify-content:center}
+#plus{position:absolute;left:0;right:0;text-align:center;top:1110px;font:700 96px Fredoka;color:#E0457B;opacity:0}
+#day{position:absolute;left:0;right:0;bottom:200px;text-align:center;font:700 150px Fredoka;color:#3a1a0c}
+#cta{top:300px;font:700 84px/1.1 Fredoka}
+#cta2{bottom:120px;font:700 52px Fredoka}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div class="t" id="eq">1 seguidor<br>=<br>1 brigadeiro</div>
+<div id="card"><div id="pf">
+<div id="hn">1milhaodebrigadeiros</div><div id="av"></div>
+<div class="st" style="left:360px"><span>1</span><small>post</small></div>
+<div class="st" style="left:560px"><span id="fn">0</span><small>seguidores</small></div>
+<div class="st" style="left:820px"><span>1</span><small>seguindo</small></div>
+<div id="nm">1 milhão de brigadeiros 🍫</div>
+<div id="bio">1 seguidor = 1 brigadeiro<br>Bora chegar em 1 milhão?</div>
+<div id="btn">Seguir</div>
+</div><div id="plus">+1 brigadeiro 🍫</div><div id="day">DIA 1</div></div>
+<div class="t" id="cta">Segue e vira<br>brigadeiro amanhã 🍫</div>
+<div class="t" id="cta2">até amanhã! 👋</div>
+<div id="fl"></div>
+<script>
+const Q=new URLSearchParams(location.search);const C0=+(Q.get('c0')||3.6),C1=+(Q.get('c1')||6.4),E=+(Q.get('end')||14);window.END=E;
+const $=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));const sp=d=>d<0?0:1-Math.exp(-d*8)*Math.cos(d*15);
+window.render=function(t){
+ const inC=t>=C0&&t<C1;$('card').style.display=inC?'block':'none';
+ $('eq').style.opacity=t<C0?cl((t-.15)*6):0;$('eq').style.transform=`scale(${sp(t-.15)})`;
+ if(inC){const d=t-C0;const z=1+1.2*(1-Math.exp(-Math.max(0,d-.35)*5));$('pf').style.transform=`scale(${z})`;
+  $('fn').textContent=d>.9?1:0;const p=d-.9;$('plus').style.opacity=p>0?1:0;$('plus').style.transform=`translateY(${p>0?-40*cl(p*3):0}px) scale(${sp(p)})`;
+  $('fn').style.color=p>0?'#E0457B':'#111';$('day').style.transform=`scale(${sp(d-.2)})`;}
+ const fd=Math.min(Math.abs(t-C0),Math.abs(t-C1));$('fl').style.opacity=fd<.08?.8*(1-fd/.08):0;
+ const c=t-(C1+3.2);$('cta').style.opacity=c>0?1:0;$('cta').style.transform=`scale(${sp(c)})`;
+ const c2=t-(C1+4.2);$('cta2').style.opacity=c2>0?1:0;$('cta2').style.transform=`scale(${sp(c2)})`;
+};render(0);
+</script></body></html>
