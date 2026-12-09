@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Brigadeiro Dia</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:transparent;font-family:Fredoka,sans-serif}
+.t{position:absolute;left:0;right:0;text-align:center;color:#4A2412}
+#day{top:150px;font:700 120px Fredoka;letter-spacing:-2px}
+#sub{top:300px;font:700 58px Fredoka;color:#fff;text-shadow:0 3px 0 rgba(74,36,18,.35)}
+#cnt{top:440px;font:700 60px/1.1 Fredoka;white-space:nowrap}
+#cnt b{display:inline-block;color:#fff;background:#4A2412;border-radius:22px;padding:0 26px;margin:0 6px;font-variant-numeric:tabular-nums}
+#you{top:640px;font:700 64px Fredoka;color:#fff;text-shadow:0 4px 0 rgba(74,36,18,.4)}
+#cta{bottom:210px;font:700 62px/1.15 Fredoka;color:#4A2412;padding:0 60px}
+#cta span{background:#fff;border-radius:26px;padding:10px 26px;display:inline-block;box-shadow:0 8px 0 rgba(74,36,18,.2)}
+#com{bottom:90px;font:600 40px Fredoka;color:#fff}
+</style></head><body>
+<div class="t" id="day">DIA 1 🍫</div>
+<div class="t" id="sub">1 seguidor = 1 brigadeiro</div>
+<div class="t" id="cnt"><b id="n1">0</b> <span id="w1">seguidores</span> = <b id="n2">0</b> <span id="w2">brigadeiros</span></div>
+<div class="t" id="you">esse aqui pode ser VOCÊ 👀</div>
+<div class="t" id="cta"><span>Segue e vira brigadeiro<br>no próximo vídeo 🍫</span></div>
+<div class="t" id="com">comenta sua cobertura: 🍫 🥥 🍓 🌈</div>
+<script>
+const L=+(new URLSearchParams(location.search).get('land')||2.2);window.END=13;
+const $=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));
+const sp=d=>d<0?0:1-Math.exp(-d*8)*Math.cos(d*15);
+function show(el,t0,t,out){const d=t-t0;const k=sp(d);el.style.opacity=d<0||(out&&t>out)?0:cl(d*8);el.style.transform=`scale(${k})`}
+window.render=function(t){
+ show($('day'),0.1,t);show($('sub'),0.4,t);show($('cnt'),0.8,t);
+ const n=t>=L?1:0;$('n1').textContent=n;$('n2').textContent=n;$('w1').textContent=n==1?'seguidor':'seguidores';$('w2').textContent=n==1?'brigadeiro':'brigadeiros';
+ const p=t-L;$('n1').style.transform=$('n2').style.transform=`scale(${p>0&&p<.4?1+.5*Math.exp(-p*8):1})`;
+ show($('you'),L+.5,t);show($('cta'),6.8,t);show($('com'),8.2,t);
+ $('cta').style.transform+=` rotate(${Math.sin(t*3)*1.5}deg)`;
+};render(0);
+</script></body></html>
