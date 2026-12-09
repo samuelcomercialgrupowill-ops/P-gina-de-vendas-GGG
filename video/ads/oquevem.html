@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><title>O que vem na skill</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0b0e2a;font-family:Montserrat,sans-serif;color:#fff}
+#bg{position:absolute;inset:-200px;background:
+ linear-gradient(rgba(255,255,255,.04) 2px,transparent 2px) 0 0/60px 60px,
+ linear-gradient(90deg,rgba(255,255,255,.04) 2px,transparent 2px) 0 0/60px 60px,
+ radial-gradient(circle at 50% 40%,#2a2f86 0,#0b0e2a 65%)}
+#top{position:absolute;top:120px;left:50%;transform:translateX(-50%);background:#1a1d40;border:3px solid #FFD23F;border-radius:26px;padding:20px 40px;font-weight:800;font-size:44px;white-space:nowrap;text-align:center;line-height:1.2}
+#top span{color:#FFD23F}
+.sc{position:absolute;inset:0;display:none}
+.tt{position:absolute;top:330px;left:80px;right:80px}
+.num{display:inline-block;background:#FFD23F;color:#0b0e2a;font-weight:900;font-size:56px;padding:6px 22px;border-radius:16px}
+.h{font-size:84px;font-weight:900;line-height:1.02;margin-top:22px;letter-spacing:-2px}
+.h2{font-size:52px;font-weight:700;color:#c9cdf5;margin-top:12px}
+.vis{position:absolute;top:720px;left:0;right:0;height:900px}
+.card{position:absolute;left:50%;top:0;width:470px;height:836px;margin-left:-235px;border-radius:36px;overflow:hidden;border:6px solid #FFD23F;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:50%;transform:translateX(-50%);bottom:30px;background:#FFD23F;color:#0b0e2a;font-weight:900;font-size:40px;padding:10px 26px;border-radius:14px;white-space:nowrap}
+#wave{position:absolute;left:90px;right:90px;top:330px;height:260px;display:flex;align-items:center;gap:10px}
+#wave i{flex:1;background:#FFD23F;border-radius:8px}
+.mic{position:absolute;left:50%;top:40px;transform:translateX(-50%);font-size:190px}
+.script{position:absolute;left:120px;right:120px;top:640px;background:#1a1d40;border-radius:24px;padding:28px 34px;font-size:36px;font-weight:600;color:#c9cdf5;min-height:150px}
+#kar{position:absolute;left:60px;right:60px;top:300px;text-align:center;font-size:92px;font-weight:900;line-height:1.15;text-transform:uppercase}
+#kar span{display:inline-block;margin:0 10px;opacity:.25}
+#kar span.on{opacity:1}#kar span.hl{color:#0b0e2a;background:#FFD23F;border-radius:14px;padding:0 14px;opacity:1}
+.bar{position:absolute;left:80px;right:80px;top:60px;height:110px;background:#1a1d40;border-radius:20px;overflow:hidden}
+.bar b{position:absolute;top:0;bottom:0;background:#FFD23F}
+.bar em{position:absolute;left:24px;top:30px;font-style:normal;font-weight:800;font-size:44px;color:#fff;mix-blend-mode:difference}
+.mini{position:absolute;top:260px;width:180px;height:320px;border-radius:20px;overflow:hidden;border:4px solid #FFD23F}
+.mini img{width:100%;height:100%;object-fit:cover}
+.pills{position:absolute;left:60px;right:60px;top:120px;display:flex;flex-wrap:wrap;justify-content:center;gap:28px}
+.pill{background:#1a1d40;border:4px solid #FFD23F;border-radius:999px;padding:26px 46px;font-size:56px;font-weight:800;white-space:nowrap}
+.eq{position:absolute;left:200px;right:200px;top:560px;height:220px;display:flex;align-items:flex-end;gap:14px}
+.eq i{flex:1;background:linear-gradient(#FFD23F,#ff7a00);border-radius:6px}
+#qa{position:absolute;left:0;right:0;top:640px;text-align:center}
+#qa .q{display:inline-block;background:#fff;color:#0b0e2a;font-size:84px;font-weight:900;padding:28px 50px;border-radius:28px}
+#qa .a{display:block;margin:60px auto 0;width:max-content;background:#FFD23F;color:#0b0e2a;font-size:110px;font-weight:900;padding:20px 60px;border-radius:28px;transform:rotate(-3deg)}
+#qa .ic{font-size:200px;display:block;margin-bottom:40px}
+#end{text-align:center}
+#end .p{position:absolute;top:470px;left:0;right:0;font-size:100px;font-weight:900}
+#end .p span{color:#FFD23F}
+#end .c{position:absolute;top:700px;left:0;right:0;font-size:64px;font-weight:800;line-height:1.25}
+#end .c b{background:#FFD23F;color:#0b0e2a;padding:0 18px;border-radius:12px}
+#end .ar{position:absolute;top:1100px;left:0;right:0;font-size:220px}
+#end .btn{position:absolute;top:1420px;left:50%;transform:translateX(-50%);background:#E3141B;font-size:60px;font-weight:900;padding:30px 70px;border-radius:999px;white-space:nowrap}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="bg"></div>
+<div id="top">O que vem na skill<br><span>Corte Pronto?</span></div>
+
+<div class="sc" id="s0"><div class="vis" style="top:520px"><div class="card" style="width:560px;height:996px;margin-left:-280px"><img id="i0"></div></div></div>
+
+<div class="sc" id="s1"><div class="tt"><span class="num">01</span><div class="h">Dez formatos</div><div class="h2">do corte de live à animação 3D</div></div>
+ <div class="vis"><div class="card"><img id="i1"><div class="tag" id="tag1"></div></div></div></div>
+
+<div class="sc" id="s2"><div class="tt"><span class="num">02</span><div class="h">Escreve o roteiro</div><div class="h2">e grava a narração</div></div>
+ <div class="vis"><div class="mic">🎙️</div><div id="wave"></div><div class="script" id="scr"></div></div></div>
+
+<div class="sc" id="s3"><div class="tt"><span class="num">03</span><div class="h">Legenda animada</div><div class="h2">no ritmo da fala</div></div>
+ <div class="vis"><div id="kar"></div></div></div>
+
+<div class="sc" id="s4"><div class="tt"><span class="num">04</span><div class="h">Corta a live inteira</div><div class="h2">em vários cortes, sozinha</div></div>
+ <div class="vis"><div class="bar"><b id="pb"></b><em id="pt">LIVE 03:00:00</em></div><div id="minis"></div></div></div>
+
+<div class="sc" id="s5"><div class="tt"><span class="num">05</span><div class="h">Música e efeito</div><div class="h2">tudo no lugar certo</div></div>
+ <div class="vis"><div class="pills" id="p5"></div><div class="eq" id="eq"></div></div></div>
+
+<div class="sc" id="s6"><div class="tt"><span class="num">06</span><div class="h">Mac ou Windows</div><div class="h2">direto no Claude Code</div></div>
+ <div class="vis"><div class="pills" id="p6" style="top:160px"></div></div></div>
+
+<div class="sc" id="s7"><div id="qa"><span class="ic" id="qic"></span><div class="q" id="qq"></div><div class="a" id="qa2">É pra você.</div></div></div>
+
+<div class="sc" id="s8"><div id="end"><div class="p">Pagamento <span>único</span></div><div class="c">Comenta <b>CORTE</b><br>que eu te mando o link</div><div class="ar">👇</div><div class="btn">💬 CORTE</div></div></div>
+<div id="flash"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const TM=Q.get('tm')?JSON.parse(Q.get('tm')):{"L":[[0.15,1.65],[2.05,4.01],[6.31,2.88],[9.43,2.56],[12.24,3.67],[16.16,3.64],[20.05,3.63],[23.92,1.58],[25.75,1.44],[27.44,1.71],[29.4,2.63]],"END":33.58};
+const L=TM.L;window.END=TM.END;
+const C='/tmp/claude-0/-home-user-P-gina-de-vendas-GGG/482a6202-3c7c-579d-a01d-3a24b350b15a/scratchpad/l10/c/';
+const NM=['corte de live','jornal','animação 3D','novelinha','notebook','antes e depois','POV','desafio','notícia','reação'];
+const $=id=>document.getElementById(id);const cl=x=>Math.max(0,Math.min(1,x));const pop=d=>d<0?0:1+.35*Math.exp(-d*9)*Math.cos(d*22);
+const fr=(i,k)=>C+i+'/'+String(Math.max(1,Math.min(180,k))).padStart(3,'0')+'.jpg';
+const imgs=[];function set(el,src){if(el.getAttribute('src')!==src){el.src=src;imgs.push(el)}}
+$('wave').innerHTML='<i></i>'.repeat(34);$('eq').innerHTML='<i></i>'.repeat(16);
+$('p5').innerHTML=['🎵 Música','💥 Boom','🌪️ Whoosh','🔊 Pop','🔔 Ding'].map(x=>`<div class="pill">${x}</div>`).join('');
+$('p6').innerHTML=['🍎 Mac','🪟 Windows','🤖 Claude Code'].map(x=>`<div class="pill" style="font-size:72px">${x}</div>`).join('');
+const KW=['ele','cortou','a','live','inteira','sozinho'];
+$('kar').innerHTML=KW.map(w=>`<span>${w}</span>`).join('');
+$('minis').innerHTML=[0,1,2,3,4].map(i=>`<div class="mini" id="m${i}" style="left:${60+i*196}px"><img id="mi${i}"></div>`).join('');
+const QS=[['🏪','Tem um negócio?'],['🎮','Faz live?'],['🙈','Não quer aparecer?']];
+const SCR='Gancho: "Seu editor sumiu de novo?" → corte rápido → legenda → CTA';
+window.render=async function(t){
+ imgs.length=0;
+ let li=0;for(let i=0;i<L.length;i++)if(t>=L[i][0]-.12)li=i;
+ const sc=li<=6?li:li<=9?7:8;const lt=t-(L[li][0]-.12);
+ for(let k=0;k<=8;k++)$('s'+k).style.display=k==sc?'block':'none';
+ $('flash').style.opacity=lt<.08?.3*(1-lt/.08):0;
+ $('top').style.opacity=sc==8?0:1;
+ $('top').style.transform=`translateX(-50%) scale(${sc==0?1.25+.0*lt:1})`;$('top').style.top=sc==0?'230px':'120px';
+ const tt=document.querySelector('#s'+sc+' .tt');if(tt){tt.style.transform=`translateX(${-60*(1-cl(lt/.2))}px)`;tt.style.opacity=cl(lt/.15);const n=tt.querySelector('.num');n.style.transform=`scale(${pop(lt)})`}
+ if(sc==0){const k=Math.floor(t/.35)%10;set($('i0'),fr(k,Math.floor(t*30)+1));}
+ if(sc==1){const k=Math.min(9,Math.floor(lt/.38));set($('i1'),fr(k,Math.floor((lt-k*.38)*30)+20));$('tag1').textContent=NM[k];
+  const c=document.querySelector('#s1 .card');const d=lt-k*.38;c.style.transform=`scale(${1+.05*Math.pow(1-cl(d/.12),2)}) rotate(${(k%2?1:-1)*2*(1-cl(d/.12))}deg)`}
+ if(sc==2){[...$('wave').children].forEach((e,i)=>{e.style.height=(30+200*Math.abs(Math.sin(t*9+i*.7)*Math.sin(t*3.3+i*.31)))+'px'});
+  $('scr').textContent=SCR.slice(0,Math.floor(cl(lt/2.2)*SCR.length))+(Math.floor(t*4)%2?'|':'')}
+ if(sc==3){const per=(L[3][1]+.1)/KW.length;[...$('kar').children].forEach((e,i)=>{const on=lt-.1>=i*per;const cur=on&&lt-.1<(i+1)*per;e.className=cur?'hl':on?'on':'';e.style.transform=cur?`scale(${pop(lt-.1-i*per)})`:''})}
+ if(sc==4){const p=cl(lt/1.2);$('pb').style.width=(p*100)+'%';const sec=Math.floor(p*10800);$('pt').textContent='LIVE '+[sec/3600|0,(sec/60|0)%60,sec%60].map(x=>String(x).padStart(2,'0')).join(':');
+  for(let i=0;i<5;i++){const d=lt-1.0-i*.25;const m=$('m'+i);m.style.opacity=cl(d/.1);m.style.transform=`translateY(${-120*(1-cl(d/.2))}px) scale(${d>0?pop(d):0})`;set($('mi'+i),fr([0,9,3,6,1][i],Math.floor(Math.max(0,d)*30)+1))}}
+ if(sc==5){[...$('p5').children].forEach((e,i)=>{const d=lt-.2-i*.4;e.style.opacity=cl(d/.06);e.style.transform=`scale(${pop(d)})`});
+  [...$('eq').children].forEach((e,i)=>{e.style.height=(20+190*Math.abs(Math.sin(t*7+i*1.3)*Math.cos(t*2.1+i*.5)))+'px'})}
+ if(sc==6){[...$('p6').children].forEach((e,i)=>{const d=lt-.5-i*.7;e.style.opacity=cl(d/.06);e.style.transform=`scale(${pop(d)})`})}
+ if(sc==7){const q=QS[li-7];$('qic').textContent=q[0];$('qq').textContent=q[1];$('qq').style.transform=`scale(${pop(lt)})`;$('qic').style.transform=`scale(${pop(lt-.05)})`;
+  const ad=lt-L[li][1]*.5;$('qa2').style.opacity=ad>0?1:0;$('qa2').style.transform=`rotate(-3deg) scale(${pop(ad)*1})`}
+ if(sc==8){const e=$('end');e.querySelector('.p').style.transform=`scale(${pop(lt)})`;e.querySelector('.c').style.opacity=cl((lt-.6)/.15);
+  e.querySelector('.ar').style.transform=`translateY(${30*Math.abs(Math.sin(lt*6))}px)`;e.querySelector('.btn').style.transform=`translateX(-50%) scale(${1+.06*Math.sin(lt*9)})`}
+ await Promise.all(imgs.map(i=>i.decode().catch(()=>{})));
+};
+render(0);
+</script></body></html>
