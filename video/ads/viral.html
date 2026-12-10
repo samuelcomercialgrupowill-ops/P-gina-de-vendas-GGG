@@ -1,0 +1,159 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Viral Split</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0a0a0d;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#fff}
+#top{position:absolute;left:0;top:0;width:1080px;height:860px;overflow:hidden;background:#000}
+#clip{width:1080px;height:860px;object-fit:cover;display:block}
+#live{position:absolute;left:36px;top:40px;background:#e11d2e;color:#fff;font-weight:900;font-size:34px;padding:10px 22px;border-radius:12px;letter-spacing:1px}
+#tag{position:absolute;right:36px;top:40px;background:rgba(0,0,0,.65);border:2px solid #f97316;color:#fff;font-weight:800;font-size:30px;padding:10px 20px;border-radius:12px;opacity:0}
+#banner{position:absolute;left:40px;right:40px;top:800px;background:#fff;color:#111;border-radius:22px;padding:22px 26px;text-align:center;font-weight:900;font-size:56px;line-height:1.08;box-shadow:0 14px 40px rgba(0,0,0,.6);text-transform:uppercase}
+#banner b{color:#e11d2e}
+#bot{position:absolute;left:0;top:1000px;width:1080px;height:920px;background:radial-gradient(ellipse at 50% 30%,#1c1530 0%,#0a0a0d 70%)}
+#stage{position:absolute;left:60px;top:1060px;width:960px;height:520px}
+#cap{position:absolute;left:50px;right:50px;top:1600px;height:260px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:900;font-size:66px;line-height:1.12;text-shadow:0 0 6px #000,0 4px 0 #000,0 -2px 0 #000,3px 0 0 #000,-3px 0 0 #000}
+#cap span{display:inline-block;margin:0 8px}
+#cap span.on{color:#ffe14a;transform:scale(1.08)}
+#cap span.off{opacity:.92}
+.card{position:absolute;inset:0;border-radius:30px;background:#15151c;border:2px solid #2a2a36;box-shadow:0 20px 60px rgba(0,0,0,.55);overflow:hidden}
+.term{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:34px;line-height:1.5;padding:84px 36px 30px;color:#e5e7eb;white-space:pre-wrap}
+.bar3{position:absolute;left:0;top:0;right:0;height:56px;background:#22222c;display:flex;align-items:center;padding-left:24px;gap:12px}
+.bar3 i{width:18px;height:18px;border-radius:50%;display:block}
+.bar3 span{margin-left:16px;color:#9ca3af;font-size:26px;font-weight:700}
+.big{font-size:150px;font-weight:900;text-align:center}
+.mid{font-size:52px;font-weight:900;text-align:center}
+.sm{font-size:34px;font-weight:700;color:#cbd5e1;text-align:center}
+.pill{display:inline-block;background:#f97316;color:#111;font-weight:900;border-radius:14px;padding:8px 20px}
+.thumb{position:absolute;border-radius:18px;overflow:hidden;border:3px solid #2f2f3a;background:#000}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.lbl{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.75);font-size:24px;font-weight:800;text-align:center;padding:6px}
+.row{display:flex;align-items:center;gap:22px;font-size:46px;font-weight:800;margin:18px 0}
+.ck{width:62px;height:62px;border-radius:16px;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:40px}
+.track{position:absolute;left:40px;right:40px;height:54px;border-radius:12px}
+</style></head><body>
+<div id="top"><img id="clip"><div id="live">● AO VIVO</div><div id="tag">✂️ FEITO PELO CLAUDE</div></div>
+<div id="bot"></div>
+<div id="banner"></div>
+<div id="stage"></div>
+<div id="cap"></div>
+<script>
+const FR='file:///tmp/claude-0/-home-user-P-gina-de-vendas-GGG/482a6202-3c7c-579d-a01d-3a24b350b15a/scratchpad/vm/';
+const V=+(new URLSearchParams(location.search).get('v')||1);
+const TM=JSON.parse(new URLSearchParams(location.search).get('tm')||'{"L":[[0.15,2]],"END":4}');
+const CTA='Comenta CORTE que eu te mando essa skill do Claude.';
+const VID={
+1:{clip:'c1',banner:'Não baixa a live do <b>GTA 6</b>',lines:[
+ ['Não baixa a live do GTA 6 inteira.','dl'],
+ ['Todo clipador vai fazer isso, e todo mundo vai postar o mesmo corte atrasado.','feed'],
+ ['Enquanto você baixa três horas de live, alguém já postou o momento que viralizou.','race'],
+ ['Eu só colo o link no Claude, e ele acha os picos sozinho.','term'],
+ ['Corta em pé, coloca legenda, zoom e efeito sonoro.','check'],
+ ['Esse corte aí em cima? Foi ele que fez.','up'],
+ [CTA,'cta']]},
+2:{clip:'c2',banner:'Como o Claude posta <b>enquanto eu durmo?</b>',lines:[
+ ['O meu Claude acorda todo dia à uma da manhã.','clock'],
+ ['Pega a live que o streamer fez ontem. Três horas inteiras.','file'],
+ ['Assiste tudo e acha os momentos que vão viralizar.','wave'],
+ ['Corta em pé, coloca legenda, zoom e efeito sonoro.','check'],
+ ['Quando eu acordo, tem seis cortes prontos pra postar.','grid6'],
+ ['E eu não editei nada. Tava dormindo.','zzz'],
+ [CTA,'cta']]},
+3:{clip:'c3',banner:'Forma <b>pouco ética</b> de faturar até o Natal',lines:[
+ ['A forma mais pouco ética de faturar com cortes até o Natal.','cal'],
+ ['Streamer grande paga clipador pra postar corte da live.','chat'],
+ ['Só que o clipador normal leva horas pra editar um vídeo só.','capcut'],
+ ['Você vai deixar o Claude fazer isso no seu lugar.','term'],
+ ['Ele assiste a live, acha os melhores momentos e entrega o corte legendado.','check'],
+ ['Você faz dez cortes no tempo que o outro faz um.','vs'],
+ [CTA,'cta']]},
+4:{clip:'c4',banner:'<b>POV:</b> você posta corte todo dia sem editar nada',lines:[
+ ['POV: você descobriu que dá pra postar corte todo dia sem editar nada.','pov'],
+ ['Antes era três horas no CapCut por um vídeo de trinta segundos.','capcut'],
+ ['Agora eu colo o link da live no Claude.','term'],
+ ['Ele assiste, corta, legenda e coloca efeito.','check'],
+ ['Enquanto isso, eu tô aqui de boa.','coffee'],
+ ['Esse corte aí em cima? Feito por ele.','up'],
+ [CTA,'cta']]}
+}[V];
+window.END=TM.END;
+document.getElementById('banner').innerHTML=VID.banner;
+const E=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+const pop=x=>{x=Math.min(1,Math.max(0,x));return x<1?1+Math.sin(x*Math.PI)*0.12*(1-x)+(x-1)*0.0:1};
+function sc(p){const k=E(p*4);return `transform:scale(${0.85+0.15*k});opacity:${k}`}
+function fimg(i){return FR+VID.clip+'/'+String(Math.max(0,Math.min(779,i))).padStart(5,'0')+'.jpg'}
+const dots='<div class="bar3"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span>';
+function typ(s,p){return s.slice(0,Math.floor(s.length*Math.min(1,p)))}
+const S={
+dl(p,t){const pc=Math.min(4,1+p*3).toFixed(1);return `<div class="card" style="${sc(p)}">${dots}live_gta6_completa.mp4</span></div>
+ <div style="position:absolute;left:50px;right:50px;top:120px" class="mid">⬇️ Baixando live...</div>
+ <div style="position:absolute;left:50px;right:50px;top:240px;height:46px;border-radius:23px;background:#2a2a36"><div style="height:100%;width:${pc}%;border-radius:23px;background:#f97316"></div></div>
+ <div style="position:absolute;left:50px;right:50px;top:310px" class="sm">${pc}% · faltam <b style="color:#f87171">3:32:20</b></div>
+ <div style="position:absolute;left:0;right:0;top:370px;text-align:center;font-size:110px;opacity:${E((p-.45)*4)};transform:scale(${0.6+0.4*E((p-.45)*4)})">❌</div></div>`},
+feed(p,t){let h='';for(let i=0;i<4;i++){const a=E((p-i*.12)*5);h+=`<div class="thumb" style="left:${20+(i%2)*470}px;top:${20+Math.floor(i/2)*250}px;width:450px;height:235px;opacity:${a};transform:scale(${.8+.2*a})"><img src="${fimg(120)}"><div class="lbl">${['@clip_br','@cortes_gta','@melhoresmomentos','@clipsdolive'][i]} · há ${[3,4,5,6][i]}h</div></div>`}
+ return h+`<div style="position:absolute;left:0;right:0;top:200px;text-align:center;opacity:${E((p-.55)*5)}"><span class="pill" style="font-size:52px;background:#e11d2e;color:#fff">MESMO CORTE 😴</span></div>`},
+race(p,t){const v=Math.floor(241065*E(p*1.3));return `<div class="card" style="${sc(p)};padding:50px">
+ <div class="row">🐢 Você: <span style="color:#fbbf24">baixando... ${Math.floor(3+p*9)}%</span></div>
+ <div style="height:30px;border-radius:15px;background:#2a2a36;margin:6px 0 46px"><div style="height:100%;width:${3+p*9}%;background:#fbbf24;border-radius:15px"></div></div>
+ <div class="row">⚡ Outro clipador: <span style="color:#22c55e">postado ✓</span></div>
+ <div style="font-size:96px;font-weight:900;color:#fff;margin-top:20px">👁 ${v.toLocaleString('pt-BR')}</div></div>`},
+term(p,t){const L=['> claude','> corta essa live: youtube.com/live/gta6','',p>.35?'✓ assistindo 3:04:11 de live':'',p>.5?'✓ 7 picos encontrados 🔥':'',p>.65?'✓ cortando em 9:16...':''];
+ return `<div class="card" style="${sc(p)}">${dots}Claude Code — corte-pronto</span></div><div class="term">${typ(L.slice(0,3).join('\n'),p*3)}${L.slice(3).filter(Boolean).map(x=>'\n<span style="color:#4ade80">'+x+'</span>').join('')}<span style="opacity:${(t*2|0)%2}">▌</span></div></div>`},
+check(p,t){const it=[['✂️','Corte em pé 9:16'],['💬','Legenda animada'],['🔍','Zoom no momento'],['🔊','Efeito sonoro']];
+ return `<div class="card" style="${sc(p)};padding:46px 60px">${it.map((x,i)=>{const a=E((p-.08-i*.17)*6);return `<div class="row" style="opacity:${.25+.75*a}"><div class="ck" style="background:${a>.5?'#22c55e':'#333'}">${a>.5?'✓':''}</div>${x[0]} ${x[1]}</div>`}).join('')}</div>`},
+up(p,t){const b=Math.sin(t*8)*18;return `<div style="position:absolute;left:0;right:0;top:${40+b}px;text-align:center;font-size:220px;line-height:1">⬆️</div>
+ <div style="position:absolute;left:0;right:0;top:300px;text-align:center;${sc(p)}"><span class="pill" style="font-size:64px">FEITO PELO CLAUDE ✓</span></div>`},
+cta(p,t){const w=typ('CORTE',(p-.15)*3.5);return `<div class="card" style="${sc(p)};padding:60px 50px;background:#fff;color:#111">
+ <div style="font-size:40px;font-weight:800;color:#555">💬 Adicione um comentário...</div>
+ <div style="margin-top:40px;height:130px;border-radius:24px;border:4px solid #111;display:flex;align-items:center;padding:0 34px;font-size:84px;font-weight:900">${w}<span style="opacity:${(t*2|0)%2}">|</span><span style="margin-left:auto;font-size:44px;background:${w.length==5?'#0095f6':'#cbd5e1'};color:#fff;border-radius:16px;padding:10px 22px">Enviar</span></div>
+ <div style="margin-top:46px;text-align:center;font-size:56px;font-weight:900">👇 Comenta <span style="color:#e11d2e">CORTE</span></div></div>`},
+clock(p,t){const m=p<.4?'00:59':'01:00';return `<div class="card" style="${sc(p)};background:#0b1026">
+ <div style="position:absolute;right:60px;top:40px;font-size:110px">🌙</div>
+ <div class="big" style="margin-top:120px;font-family:Menlo,monospace;color:${p<.4?'#94a3b8':'#fff'}">${m}</div>
+ <div class="mid" style="margin-top:20px;opacity:${E((p-.4)*5)}">🤖 Claude: acordando...</div></div>`},
+file(p,t){return `<div class="card" style="${sc(p)};padding:50px">
+ <div style="display:flex;gap:30px;align-items:center"><div style="width:300px;height:190px;border-radius:18px;overflow:hidden;border:3px solid #333"><img src="${fimg(300)}" style="width:100%;height:100%;object-fit:cover"></div>
+ <div><div style="font-size:44px;font-weight:900">live_ontem.mp4</div><div style="font-size:38px;color:#f97316;font-weight:800;margin-top:10px">⏱ 3:04:11</div></div></div>
+ <div style="margin-top:60px;height:40px;border-radius:20px;background:#2a2a36;overflow:hidden"><div style="height:100%;width:${100*E(p)}%;background:linear-gradient(90deg,#7c3aed,#f97316)"></div></div>
+ <div class="sm" style="margin-top:20px">🤖 assistindo a live inteira... ${Math.floor(100*E(p))}%</div></div>`},
+wave(p,t){let h='';for(let i=0;i<48;i++){const pk=[8,19,31,40].includes(i);const hh=pk?300:40+((i*37)%110);const on=i/48<E(p*1.3);h+=`<div style="position:absolute;bottom:120px;left:${30+i*19}px;width:12px;height:${hh*(on?1:.25)}px;border-radius:6px;background:${pk&&on?'#f97316':'#4b5563'}"></div>`;
+ if(pk&&on)h+=`<div style="position:absolute;bottom:${440}px;left:${i*19}px;font-size:44px">🔥</div>`}
+ return `<div class="card" style="${sc(p)}">${h}<div class="sm" style="position:absolute;left:0;right:0;bottom:40px">picos de reação = corte viral ✂️</div></div>`},
+grid6(p,t){let h='';for(let i=0;i<6;i++){const a=E((p-i*.09)*6);h+=`<div class="thumb" style="left:${15+(i%3)*315}px;top:${10+Math.floor(i/3)*262}px;width:300px;height:245px;opacity:${a};transform:scale(${.6+.4*a})"><img src="${fimg(60+i*110)}"><div class="lbl">corte ${i+1} ✓</div></div>`}
+ return h+`<div style="position:absolute;left:0;right:0;top:225px;text-align:center;opacity:${E((p-.6)*5)}"><span class="pill" style="font-size:54px">☀️ 07:00 · 6 PRONTOS</span></div>`},
+zzz(p,t){return `<div style="position:absolute;left:0;right:0;top:20px;text-align:center;font-size:230px;${sc(p)}">😴</div>
+ ${[0,1,2].map(i=>{const q=(t*0.8+i/3)%1;return `<div style="position:absolute;left:${640+q*120}px;top:${200-q*200}px;font-size:${50+q*40}px;font-weight:900;opacity:${1-q}">Z</div>`}).join('')}
+ <div class="mid" style="position:absolute;left:0;right:0;top:330px">tempo editando: <span style="color:#22c55e">0 min</span></div>`},
+cal(p,t){return `<div class="card" style="${sc(p)};display:flex;align-items:center;justify-content:center;gap:50px">
+ <div style="width:330px;height:360px;border-radius:30px;background:#fff;color:#111;overflow:hidden;text-align:center"><div style="background:#e11d2e;color:#fff;font-size:50px;font-weight:900;padding:14px">DEZ</div><div style="font-size:190px;font-weight:900;line-height:1.3">25</div></div>
+ <div><div style="font-size:100px">🎄💸</div><div class="mid" style="text-align:left">faltam<br><span style="color:#f97316;font-size:90px">${15-Math.floor(E(p)*0)} dias</span></div></div></div>`},
+chat(p,t){const b=(s,i,me)=>{const a=E((p-i*.28)*5);return `<div style="margin:22px 0;display:flex;justify-content:${me?'flex-end':'flex-start'};opacity:${a};transform:translateY(${(1-a)*30}px)"><div style="max-width:720px;background:${me?'#7c3aed':'#2a2a36'};border-radius:30px;padding:24px 34px;font-size:42px;font-weight:700">${s}</div></div>`};
+ return `<div class="card" style="${sc(p)};padding:40px">${dots}Direct · streamer_gta</span></div><div style="margin-top:50px">${b('Procuro clipador pra minha live 🎮',0,0)}${b('Pago por corte postado 💸',1,0)}${b('Eu topo! Mando hoje 🙋',2,1)}</div></div>`},
+capcut(p,t){const hm=Math.floor(E(p)*192);let tr='';const cols=['#3b82f6','#a855f7','#f97316','#22c55e'];for(let i=0;i<4;i++)tr+=`<div class="track" style="top:${140+i*72}px;background:#222"><div style="height:100%;width:${30+((i*29)%60)}%;margin-left:${(i*13)%30}%;background:${cols[i]};border-radius:12px;opacity:.8"></div></div>`;
+ return `<div class="card" style="${sc(p)}">${dots}CapCut — projeto_final_v7_AGORA_VAI</span></div>${tr}<div style="position:absolute;left:${40+p*880}px;top:120px;width:5px;height:300px;background:#fff"></div>
+ <div class="mid" style="position:absolute;left:0;right:0;bottom:30px">😩 ${Math.floor(hm/60)}h ${String(hm%60).padStart(2,'0')}min editando</div></div>`},
+vs(p,t){const a=E(p*1.5);return `<div class="card" style="${sc(p)};padding:50px 50px">
+ <div style="font-size:40px;font-weight:800">Clipador normal</div><div style="display:flex;gap:10px;margin:16px 0 50px"><div style="font-size:70px">🎬</div></div>
+ <div style="font-size:40px;font-weight:800">Você + Claude</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:16px">${[...Array(10)].map((_,i)=>`<div style="font-size:70px;opacity:${E((p-i*.06)*6)}">🎬</div>`).join('')}</div>
+ <div style="position:absolute;right:50px;top:50px;font-size:96px;font-weight:900;color:#22c55e;opacity:${E((p-.6)*5)}">10x</div></div>`},
+pov(p,t){return `<div style="position:absolute;left:0;right:0;top:10px;text-align:center;font-size:200px;font-weight:900;letter-spacing:6px;${sc(p)}">POV</div>
+ <div style="position:absolute;left:0;right:0;top:250px;text-align:center;font-size:170px;transform:scale(${1+Math.sin(t*6)*.05})">🤯</div>`},
+coffee(p,t){const n=[0,1,2].map(i=>{const a=E((p-.15-i*.22)*6);return `<div style="margin:16px auto;width:760px;background:#fff;color:#111;border-radius:24px;padding:20px 28px;font-size:36px;font-weight:800;display:flex;gap:18px;align-items:center;opacity:${a};transform:translateY(${(1-a)*-30}px)">✅ Claude: corte ${i+1} pronto pra postar</div>`}).join('');
+ return `<div style="position:absolute;left:0;right:0;top:0;text-align:center;font-size:140px">☕</div><div style="position:absolute;left:0;right:0;top:180px">${n}</div>`}
+};
+const stage=document.getElementById('stage'),cap=document.getElementById('cap'),clip=document.getElementById('clip'),tag=document.getElementById('tag');
+let lastSrc='';
+window.render=async function(t){
+ const fi=Math.floor(t*30)%780;const src=fimg(fi);
+ if(src!==lastSrc){clip.src=src;lastSrc=src;try{await clip.decode()}catch(e){}}
+ let k=0;for(let i=0;i<TM.L.length;i++)if(t>=TM.L[i][0]-0.12)k=i;
+ const [st,du]=TM.L[k];const nx=k+1<TM.L.length?TM.L[k+1][0]:TM.END;const p=Math.max(0,(t-st)/(nx-st));
+ const [txt,kind]=VID.lines[k];
+ stage.innerHTML=S[kind](p,t-st);
+ const words=txt.split(' ');const wp=Math.min(words.length-1,Math.floor(Math.max(0,(t-st)/du)*words.length));
+ cap.innerHTML='<div>'+words.map((w,i)=>`<span class="${i==wp?'on':(i<wp?'off':'')}" style="${i>wp+0?'opacity:.55':''}">${w}</span>`).join(' ')+'</div>';
+ tag.style.opacity=(kind==='up'||kind==='cta'||kind==='grid6')?1:0;
+ const z=1+0.03*Math.sin(t*1.3);clip.style.transform=`scale(${1.02*z})`;
+ const ib=t<.5?E(t*2):1;document.getElementById('banner').style.transform=`scale(${.7+.3*ib})`;
+ await Promise.all([...stage.querySelectorAll('img')].map(im=>im.decode().catch(()=>{})));
+};
+</script></body></html>
