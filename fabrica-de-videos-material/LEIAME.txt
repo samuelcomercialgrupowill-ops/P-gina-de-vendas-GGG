@@ -1,0 +1,94 @@
+FÁBRICA DE VÍDEOS — MATERIAL PARA O QUIZ
+=========================================
+
+Tudo nesta pasta foi feito do zero com a skill "fabrica-de-videos"
+(pasta entregaveis/skills/fabrica-de-videos). Personagens, imagens, vozes
+e músicas foram gerados por IA. Não há banco de imagem, vídeo de outro
+perfil, rosto de pessoa real, logo ou contagem de views.
+Arquivos no tamanho original (1080x1920, H.264).
+
+
+ARQUIVOS
+--------
+VÍDEOS (9:16, 1080x1920, com legenda automática)
+  video-novelinha.mp4      27,2 s
+  video-motivacional.mp4   23,5 s
+
+LOOPS (sem áudio, emendam sem pulo, 1080x1920, H.264)
+  loop-novelinha.mp4       3,2 s
+  loop-motivacional.mp4    3,2 s
+
+FOTOS (um frame de cada vídeo, PNG)
+  foto-novelinha.png
+  foto-motivacional.png
+
+PRINTS DA FRASE QUE GEROU CADA VÍDEO (1080x1920, legíveis no celular)
+  frase-novelinha.png
+  frase-motivacional.png
+
+PROCESSO
+  processo.mp4             30 s: frase → cenas → montagem → vídeo pronto.
+                           A parte da montagem é a gravação do log real,
+                           acelerada 8x. O relógio na tela mostra o tempo real.
+
+PRINTS DO PRODUTO
+  produto-pasta.png        o que vem na pasta
+  produto-bonus.png        os 5 bônus (Skill de Edição, Pack de Prompts,
+                           Máquina do Corte Automático, Editor com IA,
+                           Protocolo Anti-Desmonetização)
+  passo-2-instalacao.png   instalação da skill (comandos reais)
+  passo-3-video.png        vídeo pronto saindo da Fábrica
+
+
+FRASE / COMANDO DE CADA VÍDEO
+-----------------------------
+NOVELINHA
+  Frase: "Faz uma novelinha de fruta: um editor banana é demitido pelo chefe
+  abacaxi por demorar 3 horas num corte, e a irmã morango mostra pra ele uma
+  IA que edita sozinha."
+  Comando: python3 fabrica.py montar roteiro.json
+
+MOTIVACIONAL
+  Frase: "Faz um vídeo motivacional sério sobre as duas versões de você: a que
+  reclama e a que faz. Voz grave e calma, imagens em preto e branco."
+  Comando: python3 fabrica.py montar roteiro.json
+
+Loops e fotos:
+  python3 fabrica.py loop video.mp4 --inicio X --dur 3.2 --saida loop.mp4
+  python3 fabrica.py foto video.mp4 --em X --saida foto.png
+
+
+TEMPO REAL MEDIDO
+-----------------
+NOVELINHA
+  Montagem (7 cenas + transcrição + legenda + mixagem): 84 s
+  (medido no log que aparece no processo.mp4).
+  As cenas, as vozes e a música foram geradas antes, em outra sessão, e esse
+  tempo não foi cronometrado. Por isso não está somado aqui.
+
+MOTIVACIONAL
+  Voz (gerada por IA): poucos segundos.
+  Montagem final: 54 s.
+
+
+O QUE NÃO FOI FEITO E POR QUÊ
+-----------------------------
+1. video-3d / loop-3d / foto-3d / frase-3d — NÃO FEITOS
+   Cada clipe 3D animado custa de 24 a 30 créditos de IA de vídeo. Para
+   15 s são precisos cerca de 3 clipes mais a voz (≈ 62 a 74 créditos).
+   O saldo atual não cobre. Com créditos, sai no mesmo processo.
+
+2. video-corte / loop-corte / foto-corte / frase-corte — NÃO FEITOS
+   O brief pede gameplay de GTA ou live que autorize corte. Não temos esse
+   arquivo, e baixar de terceiros fere a regra. Mande uma gravação de
+   gameplay própria (ou uma live autorizada) e o corte sai com a skill.
+
+3. passo-1-email.png — NÃO FEITO
+   Não tenho acesso ao e-mail de compra que o cliente recebe.
+
+4. Observações
+   - Em duas cenas da novelinha, o tênis do abacaxi saiu da IA com o símbolo
+     de uma marca famosa. O símbolo foi apagado quadro a quadro.
+   - O print de instalação mostra a pasta padrão da IA (~/.claude/skills),
+     porque é o caminho real da instalação.
+   - Nenhum print tem e-mail, nome de usuário ou dado pessoal.
