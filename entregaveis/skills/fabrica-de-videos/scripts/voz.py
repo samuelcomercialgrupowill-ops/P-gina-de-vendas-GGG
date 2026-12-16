@@ -55,15 +55,15 @@ VOZES = {
 EMOCOES = {
     "normal":  {"vel": 1.00, "tom": 1.00, "fx": "", "pont": None,
                 "desc": "neutro"},
-    "bravo":   {"vel": 1.10, "tom": 0.97, "fx": "volume=4dB,treble=g=3,acompressor=threshold=-18dB:ratio=4", "pont": "!",
+    "bravo":   {"vel": 1.10, "tom": 0.97, "fx": "volume=3dB,treble=g=2", "pont": "!",
                 "desc": "rápido, forte, cortante"},
-    "triste":  {"vel": 0.80, "tom": 0.96, "fx": "volume=-3dB,lowpass=f=5500,aecho=0.8:0.6:45:0.18", "pont": "...",
+    "triste":  {"vel": 0.80, "tom": 0.96, "fx": "volume=-3dB,lowpass=f=7000", "pont": "...",
                 "desc": "lento, baixo, abafado"},
     "animada": {"vel": 1.14, "tom": 1.06, "fx": "treble=g=2", "pont": "!",
                 "desc": "rápido, agudo, pra cima"},
     "feliz":   {"vel": 1.05, "tom": 1.03, "fx": "treble=g=1", "pont": "!",
                 "desc": "leve, sorridente"},
-    "medo":    {"vel": 1.08, "tom": 1.05, "fx": "volume=-2dB,vibrato=f=6:d=0.15", "pont": "...",
+    "medo":    {"vel": 1.08, "tom": 1.05, "fx": "volume=-2dB", "pont": "...",
                 "desc": "tremido, ofegante"},
     "sussurro": {"vel": 0.90, "tom": 1.00, "fx": "volume=-6dB,highpass=f=300,lowpass=f=4000", "pont": "...",
                  "desc": "baixinho, segredo, suspense"},
@@ -120,7 +120,8 @@ def gerar_wav(voz, texto, emocao="normal", velocidade=None):
     tom = cfg["tom"] * em["tom"]
     filtros = []
     if abs(tom - 1.0) > 1e-3:
-        filtros += [f"asetrate={sr}*{tom:.4f}", f"aresample={sr}", f"atempo={1 / tom:.5f}"]
+        # rubberband com formantes preservados: muda o tom sem deixar a voz robótica ou tremida
+        filtros += [f"rubberband=pitch={tom:.4f}:formant=preserved:pitchq=quality"]
     filtros += [f for f in (cfg["eq"], em["fx"]) if f]
     pronto = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", bruto,
@@ -135,19 +136,29 @@ def duracao(arq):
     return float(r.stdout.strip())
 
 
-def finalizar(wav, saida):
-    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", wav, "-af", "loudnorm=I=-16",
-                    "-ar", "44100", saida], check=True)
+def finalizar(wav, saida, musica=None, vol_musica=0.22):
+    """Normaliza a voz e, se tiver música, mistura por baixo abaixando sozinha quando alguém fala."""
+    if not musica:
+        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", wav, "-af", "loudnorm=I=-16",
+                        "-ar", "44100", saida], check=True)
+        return
+    d = duracao(wav) + 1.5
+    fc = (f"[0:a]loudnorm=I=-16,aresample=44100,apad=pad_dur=1.5,asplit=2[v][sc];"
+          f"[1:a]aresample=44100,volume={vol_musica},atrim=0:{d:.2f},afade=t=in:d=0.8,afade=t=out:st={d - 2:.2f}:d=2[m];"
+          f"[m][sc]sidechaincompress=threshold=0.02:ratio=6:attack=30:release=500[duck];"
+          f"[v][duck]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[out]")
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", wav, "-stream_loop", "-1", "-i", musica,
+                    "-filter_complex", fc, "-map", "[out]", "-ar", "44100", saida], check=True)
 
 
-def falar(voz, texto, saida, emocao="normal", velocidade=None):
+def falar(voz, texto, saida, emocao="normal", velocidade=None, musica=None, vol_musica=0.22):
     wav = gerar_wav(voz, texto, emocao, velocidade)
-    finalizar(wav, saida)
+    finalizar(wav, saida, musica, vol_musica)
     os.unlink(wav)
     print(saida)
 
 
-def dialogo(cena, saida):
+def dialogo(cena, saida, musica=None, vol_musica=0.22):
     dados = json.load(open(cena, encoding="utf-8"))
     partes, tempos, t = [], [], 0.0
     silencios = []
@@ -170,7 +181,7 @@ def dialogo(cena, saida):
     junto = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
     subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista.name,
                     "-c", "copy", junto], check=True)
-    finalizar(junto, saida)
+    finalizar(junto, saida, musica, vol_musica)
     for p in partes + [lista.name, junto]:
         os.unlink(p)
     info = os.path.splitext(saida)[0] + ".tempos.json"
@@ -191,9 +202,13 @@ def main():
     f.add_argument("--arquivo")
     f.add_argument("--saida", required=True)
     f.add_argument("--velocidade", type=float)
+    f.add_argument("--musica", help="mp3 de fundo (abaixa sozinho quando alguém fala)")
+    f.add_argument("--volume-musica", type=float, default=0.22)
     d = sub.add_parser("dialogo")
     d.add_argument("cena")
     d.add_argument("--saida", required=True)
+    d.add_argument("--musica", help="mp3 de fundo (abaixa sozinho quando alguém fala)")
+    d.add_argument("--volume-musica", type=float, default=0.22)
     a = p.parse_args()
     if a.cmd == "lista":
         print("VOZES")
@@ -206,9 +221,9 @@ def main():
         texto = a.texto or open(a.arquivo, encoding="utf-8").read()
         if not texto.strip():
             sys.exit("texto vazio")
-        falar(a.voz, texto, a.saida, a.emocao, a.velocidade)
+        falar(a.voz, texto, a.saida, a.emocao, a.velocidade, a.musica, a.volume_musica)
     else:
-        dialogo(a.cena, a.saida)
+        dialogo(a.cena, a.saida, a.musica, a.volume_musica)
 
 
 if __name__ == "__main__":

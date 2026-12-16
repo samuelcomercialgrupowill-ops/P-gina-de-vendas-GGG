@@ -98,6 +98,7 @@ Vozes em português do Brasil que rodam no computador (`scripts/voz.py`), sem ga
 **Comandos:**
 - Uma fala: `python SKILL/scripts/voz.py falar --voz masc-1 --emocao bravo --texto "Você está demitido." --saida fala.mp3`
 - Cena com vários personagens: `python SKILL/scripts/voz.py dialogo cena.json --saida voz.mp3` (modelo do `cena.json` no topo do `voz.py`). Gera também `voz.tempos.json` com o início de cada fala; copie `falantes` para `legenda.falantes` do `roteiro.json`.
+- Música de fundo: some `--musica trilha.mp3` (e `--volume-musica 0.22`) no `falar` ou no `dialogo`; ela abaixa sozinha quando alguém fala.
 - Primeira vez: `pip install kokoro-onnx soundfile huggingface_hub` e instale o `espeak-ng`; o modelo de ~330 MB baixa sozinho.
 
 ## Modelo de roteiro.json
