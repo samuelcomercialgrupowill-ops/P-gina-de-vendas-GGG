@@ -3,30 +3,73 @@
 
 Uso:
   python voz.py lista
-  python voz.py falar --voz masc-1 --texto "Ninguém vem te salvar." --saida voz.mp3
-  python voz.py falar --voz fem-2 --arquivo roteiro.txt --saida voz.mp3 --velocidade 0.95
+  python voz.py falar --voz masc-1 --emocao bravo --texto "Você está demitido." --saida fala.mp3
+  python voz.py falar --voz fem-1 --arquivo roteiro.txt --saida voz.mp3
+  python voz.py dialogo cena.json --saida cena.mp3      (cria também cena.tempos.json com o tempo de cada fala)
+
+cena.json:
+  {"falas": [
+    {"voz": "masc-4", "emocao": "bravo",  "texto": "Você está demitido!", "nome": "Chefe"},
+    {"voz": "masc-3", "emocao": "triste", "texto": "Mas eu fiz tudo certo...", "nome": "Lucas", "pausa": 0.6}
+  ]}
 
 Na primeira vez baixa o modelo Kokoro (~330 MB) do Hugging Face para ~/.cache/fabrica-voz.
 Precisa de: pip install kokoro-onnx soundfile huggingface_hub  e  espeak-ng instalado.
+
+Sotaque: as vozes usam só as bases brasileiras (pm_alex, pm_santa, pf_dora). O timbre de cada
+personagem vem de tom (grave/agudo), velocidade e equalização, não de vozes em inglês.
+Emoção: o modelo não "atua"; a emoção é feita com ritmo, tom, volume, pontuação e efeitos.
+Para choro ou grito de verdade, use ElevenLabs v3 (custa crédito).
 """
-import argparse, os, subprocess, sys, tempfile
+import argparse, json, os, re, subprocess, sys, tempfile
 
 REPO = "onnx-community/Kokoro-82M-v1.0-ONNX"
 CACHE = os.path.expanduser(os.environ.get("FABRICA_VOZ_CACHE", "~/.cache/fabrica-voz"))
 
-# Cada voz é uma mistura de vozes-base + ajuste de grave (tom < 1 = mais grave).
+# mix: vozes-base brasileiras | tom: <1 grave, >1 agudo | vel: velocidade | eq: filtro ffmpeg de timbre
 VOZES = {
-    # Masculinas (parecidas com o Will: grave, calma, séria)
-    "masc-1": {"mix": {"pm_alex": 0.7, "am_onyx": 0.3}, "tom": 0.92, "vel": 0.92, "desc": "grave e encorpada"},
-    "masc-2": {"mix": {"pm_alex": 0.65, "bm_george": 0.35}, "tom": 0.92, "vel": 0.92, "desc": "grave, timbre de narrador"},
-    "masc-3": {"mix": {"pm_alex": 0.5, "pm_santa": 0.25, "am_onyx": 0.25}, "tom": 0.92, "vel": 0.92, "desc": "bem grave, mistura de 3"},
-    "masc-4": {"mix": {"pm_alex": 1.0}, "tom": 1.0, "vel": 0.92, "desc": "brasileira original, natural"},
+    # Masculinas
+    "masc-1": {"mix": {"pm_alex": 0.8, "pm_santa": 0.2}, "tom": 0.90, "vel": 0.92, "eq": "bass=g=3",
+               "desc": "homem grave e calmo (parecida com o Will) - narrador, mentor"},
+    "masc-2": {"mix": {"pm_santa": 0.7, "pm_alex": 0.3}, "tom": 0.95, "vel": 0.95, "eq": "",
+               "desc": "homem adulto, firme - chefe, pai, apresentador"},
+    "masc-3": {"mix": {"pm_alex": 1.0}, "tom": 1.06, "vel": 1.02, "eq": "",
+               "desc": "rapaz jovem - protagonista, filho, estagiário"},
+    "masc-4": {"mix": {"pm_santa": 1.0}, "tom": 0.84, "vel": 0.88, "eq": "bass=g=4",
+               "desc": "homem bem grave e pesado - vilão, idoso, patrão"},
     # Femininas
-    "fem-1": {"mix": {"pf_dora": 1.0}, "tom": 1.0, "vel": 0.95, "desc": "brasileira original, natural"},
-    "fem-2": {"mix": {"pf_dora": 0.7, "af_heart": 0.3}, "tom": 1.0, "vel": 0.95, "desc": "suave e acolhedora"},
-    "fem-3": {"mix": {"pf_dora": 0.65, "bf_emma": 0.35}, "tom": 0.96, "vel": 0.93, "desc": "séria e elegante, narradora"},
-    "fem-4": {"mix": {"pf_dora": 0.6, "af_bella": 0.4}, "tom": 1.0, "vel": 1.0, "desc": "jovem e animada"},
+    "fem-1": {"mix": {"pf_dora": 1.0}, "tom": 1.05, "vel": 0.90, "eq": "treble=g=-3,bass=g=1",
+              "desc": "mulher doce e suave - mocinha, mãe carinhosa"},
+    "fem-2": {"mix": {"pf_dora": 1.0}, "tom": 0.95, "vel": 0.93, "eq": "",
+              "desc": "mulher madura e séria - narradora, chefe, advogada"},
+    "fem-3": {"mix": {"pf_dora": 1.0}, "tom": 1.10, "vel": 1.04, "eq": "treble=g=1",
+              "desc": "moça jovem e animada - amiga, irmã, influencer"},
+    "fem-4": {"mix": {"pf_dora": 0.9, "pm_santa": 0.1}, "tom": 0.90, "vel": 0.88, "eq": "treble=g=-2",
+              "desc": "senhora / mulher grave - avó, vilã, sogra"},
+    # Extra
+    "crianca": {"mix": {"pf_dora": 1.0}, "tom": 1.22, "vel": 1.0, "eq": "",
+                "desc": "criança"},
 }
+
+# vel e tom multiplicam os da voz; fx = efeito ffmpeg; pont = como trocar a pontuação
+EMOCOES = {
+    "normal":  {"vel": 1.00, "tom": 1.00, "fx": "", "pont": None,
+                "desc": "neutro"},
+    "bravo":   {"vel": 1.10, "tom": 0.97, "fx": "volume=4dB,treble=g=3,acompressor=threshold=-18dB:ratio=4", "pont": "!",
+                "desc": "rápido, forte, cortante"},
+    "triste":  {"vel": 0.80, "tom": 0.96, "fx": "volume=-3dB,lowpass=f=5500,aecho=0.8:0.6:45:0.18", "pont": "...",
+                "desc": "lento, baixo, abafado"},
+    "animada": {"vel": 1.14, "tom": 1.06, "fx": "treble=g=2", "pont": "!",
+                "desc": "rápido, agudo, pra cima"},
+    "feliz":   {"vel": 1.05, "tom": 1.03, "fx": "treble=g=1", "pont": "!",
+                "desc": "leve, sorridente"},
+    "medo":    {"vel": 1.08, "tom": 1.05, "fx": "volume=-2dB,vibrato=f=6:d=0.15", "pont": "...",
+                "desc": "tremido, ofegante"},
+    "sussurro": {"vel": 0.90, "tom": 1.00, "fx": "volume=-6dB,highpass=f=300,lowpass=f=4000", "pont": "...",
+                 "desc": "baixinho, segredo, suspense"},
+}
+
+_k = None
 
 
 def baixar(nome):
@@ -43,25 +86,98 @@ def estilo(cfg):
     return total
 
 
-def falar(voz, texto, saida, velocidade=None):
-    import numpy as np, soundfile as sf
-    from kokoro_onnx import Kokoro
-    cfg = VOZES[voz]
-    modelo = baixar("onnx/model.onnx")
+def kokoro(st):
+    global _k
+    if _k is None:
+        import numpy as np
+        from kokoro_onnx import Kokoro
+        base = os.path.join(CACHE, "base.npz")
+        if not os.path.exists(base):
+            np.savez(base, base=st)
+        _k = Kokoro(baixar("onnx/model.onnx"), base)
+    return _k
+
+
+def pontuar(texto, pont):
+    if not pont:
+        return texto
+    t = texto.strip()
+    t = re.sub(r"[.!?…]+(\s|$)", pont + r"\1", t)
+    if not re.search(r"[.!?…]$", t):
+        t += pont
+    return t
+
+
+def gerar_wav(voz, texto, emocao="normal", velocidade=None):
+    """Gera a fala e devolve o caminho de um WAV já com tom, timbre e emoção."""
+    import soundfile as sf
+    cfg, em = VOZES[voz], EMOCOES[emocao]
     st = estilo(cfg)
-    tmpv = os.path.join(CACHE, "base.npz")
-    if not os.path.exists(tmpv):
-        np.savez(tmpv, base=st)
-    k = Kokoro(modelo, tmpv)
-    audio, sr = k.create(texto, voice=st, speed=velocidade or cfg["vel"], lang="pt-br")
-    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as t:
-        sf.write(t.name, audio, sr)
-    tom = cfg["tom"]
-    af = f"asetrate={sr}*{tom},aresample={sr},atempo={1/tom:.5f}," if tom != 1.0 else ""
-    af += "loudnorm=I=-16"
-    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", t.name, "-af", af, saida], check=True)
-    os.unlink(t.name)
+    vel = (velocidade or cfg["vel"]) * em["vel"]
+    audio, sr = kokoro(st).create(pontuar(texto, em["pont"]), voice=st, speed=min(max(vel, 0.5), 2.0), lang="pt-br")
+    bruto = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+    sf.write(bruto, audio, sr)
+    tom = cfg["tom"] * em["tom"]
+    filtros = []
+    if abs(tom - 1.0) > 1e-3:
+        filtros += [f"asetrate={sr}*{tom:.4f}", f"aresample={sr}", f"atempo={1 / tom:.5f}"]
+    filtros += [f for f in (cfg["eq"], em["fx"]) if f]
+    pronto = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", bruto,
+                    "-af", ",".join(filtros) if filtros else "anull", "-ar", "24000", "-ac", "1", pronto], check=True)
+    os.unlink(bruto)
+    return pronto
+
+
+def duracao(arq):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", arq],
+                       capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
+def finalizar(wav, saida):
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", wav, "-af", "loudnorm=I=-16",
+                    "-ar", "44100", saida], check=True)
+
+
+def falar(voz, texto, saida, emocao="normal", velocidade=None):
+    wav = gerar_wav(voz, texto, emocao, velocidade)
+    finalizar(wav, saida)
+    os.unlink(wav)
     print(saida)
+
+
+def dialogo(cena, saida):
+    dados = json.load(open(cena, encoding="utf-8"))
+    partes, tempos, t = [], [], 0.0
+    silencios = []
+    for i, f in enumerate(dados["falas"]):
+        pausa = float(f.get("pausa", 0.35)) if i else 0.0
+        if pausa > 0:
+            s = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            "anullsrc=r=24000:cl=mono", "-t", f"{pausa}", s], check=True)
+            partes.append(s); silencios.append(s); t += pausa
+        w = gerar_wav(f["voz"], f["texto"], f.get("emocao", "normal"), f.get("velocidade"))
+        d = duracao(w)
+        tempos.append({"de": round(t, 2), "ate": round(t + d, 2), "nome": f.get("nome", ""), "voz": f["voz"],
+                       "emocao": f.get("emocao", "normal"), "texto": f["texto"]})
+        partes.append(w); t += d
+    lista = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False)
+    for p in partes:
+        lista.write(f"file '{p}'\n")
+    lista.close()
+    junto = tempfile.NamedTemporaryFile(suffix=".wav", delete=False).name
+    subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista.name,
+                    "-c", "copy", junto], check=True)
+    finalizar(junto, saida)
+    for p in partes + [lista.name, junto]:
+        os.unlink(p)
+    info = os.path.splitext(saida)[0] + ".tempos.json"
+    json.dump({"falas": tempos, "falantes": [{"de": x["de"], "nome": x["nome"]} for x in tempos]},
+              open(info, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(saida)
+    print(info, "(use 'falantes' no legenda.falantes do roteiro.json)")
 
 
 def main():
@@ -70,19 +186,29 @@ def main():
     sub.add_parser("lista")
     f = sub.add_parser("falar")
     f.add_argument("--voz", required=True, choices=VOZES)
+    f.add_argument("--emocao", default="normal", choices=EMOCOES)
     f.add_argument("--texto")
     f.add_argument("--arquivo")
     f.add_argument("--saida", required=True)
     f.add_argument("--velocidade", type=float)
+    d = sub.add_parser("dialogo")
+    d.add_argument("cena")
+    d.add_argument("--saida", required=True)
     a = p.parse_args()
     if a.cmd == "lista":
+        print("VOZES")
         for n, c in VOZES.items():
-            print(f"{n:8} {c['desc']}")
-        return
-    texto = a.texto or open(a.arquivo, encoding="utf-8").read()
-    if not texto.strip():
-        sys.exit("texto vazio")
-    falar(a.voz, texto, a.saida, a.velocidade)
+            print(f"  {n:8} {c['desc']}")
+        print("EMOÇÕES")
+        for n, c in EMOCOES.items():
+            print(f"  {n:8} {c['desc']}")
+    elif a.cmd == "falar":
+        texto = a.texto or open(a.arquivo, encoding="utf-8").read()
+        if not texto.strip():
+            sys.exit("texto vazio")
+        falar(a.voz, texto, a.saida, a.emocao, a.velocidade)
+    else:
+        dialogo(a.cena, a.saida)
 
 
 if __name__ == "__main__":

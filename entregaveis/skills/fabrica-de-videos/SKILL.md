@@ -73,20 +73,32 @@ Toda copy do vídeo (gancho, falas, texto na tela, legenda do post, CTA) sai do 
 6. **Entregar** o caminho do MP4 e a legenda do post no modelo do orquestrador (gancho, história, virada, CTA, 3 a 5 hashtags).
 
 ## Vozes próprias (grátis, sem crédito)
-A skill tem 8 vozes próprias em português do Brasil que rodam no computador, sem gastar crédito (`scripts/voz.py`). Use como padrão para narração; use ElevenLabs/vidIQ só quando o usuário pedir emoção forte (choro, grito) e aprovar o custo.
+Vozes em português do Brasil que rodam no computador (`scripts/voz.py`), sem gastar crédito. Use como padrão; ElevenLabs/vidIQ só quando o usuário pedir atuação forte de verdade (choro, grito) e aprovar o custo.
 
-| Voz | Jeito |
+**Elenco (cada personagem tem a sua voz):**
+| Voz | Personagem típico |
 |---|---|
-| `masc-1` | grave e encorpada (parecida com o Will) |
-| `masc-2` | grave, timbre de narrador |
-| `masc-3` | bem grave, mistura de 3 vozes |
-| `masc-4` | masculina brasileira natural |
-| `fem-1` | feminina brasileira natural |
-| `fem-2` | suave e acolhedora |
-| `fem-3` | séria e elegante, narradora |
-| `fem-4` | jovem e animada |
+| `masc-1` | homem grave e calmo (parecida com o Will): narrador, mentor |
+| `masc-2` | homem adulto firme: chefe, pai, apresentador |
+| `masc-3` | rapaz jovem: protagonista, filho, estagiário |
+| `masc-4` | homem bem grave e pesado: vilão, patrão, idoso |
+| `fem-1` | mulher doce e suave: mocinha, mãe carinhosa |
+| `fem-2` | mulher madura e séria: narradora, chefe, advogada |
+| `fem-3` | moça jovem e animada: amiga, irmã, influencer |
+| `fem-4` | mulher grave: avó, sogra, vilã |
+| `crianca` | criança |
 
-`python SKILL/scripts/voz.py falar --voz masc-1 --arquivo fala.txt --saida voz.mp3` (primeira vez: `pip install kokoro-onnx soundfile huggingface_hub` e instale o `espeak-ng`; o modelo de ~330 MB baixa sozinho). Na novelinha, gere uma fala por personagem com vozes diferentes e junte com ffmpeg.
+**Emoções (qualquer voz):** `normal`, `bravo`, `triste`, `animada`, `feliz`, `medo`, `sussurro`.
+
+**Regras de voz:**
+- Na série de drama e na novelinha, defina na bíblia da série qual voz é de cada personagem e nunca troque entre episódios.
+- Cada fala leva a emoção da cena: o vilão humilhando = `bravo`; o protagonista humilhado = `triste`; a virada = `animada`/`feliz`; terror = `medo`/`sussurro`.
+- Narração de motivacional e explicação: `masc-1` ou `fem-2`, emoção `normal`.
+
+**Comandos:**
+- Uma fala: `python SKILL/scripts/voz.py falar --voz masc-1 --emocao bravo --texto "Você está demitido." --saida fala.mp3`
+- Cena com vários personagens: `python SKILL/scripts/voz.py dialogo cena.json --saida voz.mp3` (modelo do `cena.json` no topo do `voz.py`). Gera também `voz.tempos.json` com o início de cada fala; copie `falantes` para `legenda.falantes` do `roteiro.json`.
+- Primeira vez: `pip install kokoro-onnx soundfile huggingface_hub` e instale o `espeak-ng`; o modelo de ~330 MB baixa sozinho.
 
 ## Modelo de roteiro.json
 ```json
