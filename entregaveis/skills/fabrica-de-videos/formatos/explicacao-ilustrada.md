@@ -17,3 +17,13 @@
 
 ## Exemplo de frase
 > "Faz uma explicação ilustrada sobre ancoragem de preço: por que mostrar R$ 5 mil antes faz R$ 1.500 parecer barato."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Por que R$ 1.500 parece barato? Porque eu falei R$ 5 mil antes."
+- "O truque de preço que todo vendedor usa em você."
+- "Você não compra o produto. Você compra a comparação."
+
+**Texto na tela:** ANCORAGEM DE PREÇO
+
+**CTA:** Segue pra aprender a vender sem parecer que está vendendo.

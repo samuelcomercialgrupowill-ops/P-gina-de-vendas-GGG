@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um antes e depois de um quarto bagunçado virando um home studio de criador de conteúdo."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Olha como estava. Agora olha isso."
+- "Do quarto bagunçado ao estúdio em 7 dias."
+- "Ninguém acredita que é o mesmo lugar."
+
+**Texto na tela:** ANTES ➜ DEPOIS
+
+**CTA:** Comenta ANTES ou DEPOIS: qual você é?

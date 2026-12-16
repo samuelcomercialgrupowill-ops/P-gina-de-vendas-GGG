@@ -17,3 +17,13 @@
 
 ## Exemplo de frase
 > "Faz um vídeo motivacional sério sobre as duas versões de você: a que reclama e a que faz."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Ninguém vem te salvar."
+- "Eles riram. Deixa rirem."
+- "Você tá cansado ou tá com preguiça? Seja honesto."
+
+**Texto na tela:** NINGUÉM VEM TE SALVAR
+
+**CTA:** Salva pra ver amanhã de manhã.

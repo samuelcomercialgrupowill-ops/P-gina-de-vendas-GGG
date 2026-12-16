@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz uma esquete: cliente pede 'um videozinho rápido' e manda 4 horas de material bruto."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Cliente: é só um videozinho rápido."
+- "4 horas de material bruto pra um vídeo de 15 segundos."
+- "Todo editor já ouviu essa frase."
+
+**Texto na tela:** UM VIDEOZINHO RÁPIDO
+
+**CTA:** Manda pro editor que já passou por isso.

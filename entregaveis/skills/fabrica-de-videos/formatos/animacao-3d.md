@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz uma animação 3D estilo cinema: uma mulher grita com o marido e pregos saem da boca dela e cravam no peito dele."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Isso não foi feito por um estúdio. Foi uma frase."
+- "Ninguém acredita que isso é IA."
+- "Olha o que sai quando você digita uma ideia."
+
+**Texto na tela:** FEITO COM UMA FRASE
+
+**CTA:** Comenta qual história você quer ver em 3D.

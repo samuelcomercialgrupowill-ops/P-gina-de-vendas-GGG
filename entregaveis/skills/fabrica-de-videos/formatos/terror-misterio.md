@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um terror: uma editora recebe um arquivo de vídeo que mostra ela mesma dormindo, gravado ontem."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Às 3h da manhã eu recebi um vídeo meu dormindo."
+- "Não assista esse arquivo sozinho."
+- "O vídeo foi gravado ontem. Eu moro sozinha."
+
+**Texto na tela:** ARQUIVO_0317.MP4
+
+**CTA:** Segue se quiser saber quem gravou.

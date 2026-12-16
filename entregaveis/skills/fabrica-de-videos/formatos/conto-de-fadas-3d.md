@@ -18,3 +18,13 @@
 
 ## Exemplo de frase
 > "Faz um conto de fadas 3D: uma ratinha costureira sonha em fazer o vestido da rainha, mas o gato do palácio rouba a linha mágica dela."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Era uma vez uma ratinha que ninguém levava a sério."
+- "O gato roubou a única coisa que ela tinha."
+- "Ela tinha um dia para salvar o reino. E uma linha."
+
+**Texto na tela:** A LINHA MÁGICA
+
+**CTA:** Segue pra ver como termina.

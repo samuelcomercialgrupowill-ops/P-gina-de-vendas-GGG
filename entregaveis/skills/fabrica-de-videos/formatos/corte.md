@@ -10,3 +10,13 @@ Só corte lives e podcasts que **autorizam cortes**, ou gameplay gravada pelo pr
 
 ## Exemplo de frase
 > "Pega essa gameplay de GTA e faz 3 cortes com legenda e zoom nas reações."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- Comece pela frase mais polêmica do trecho, não pelo começo da fala.
+- "Ele falou isso ao vivo e o chat explodiu."
+- Texto na tela com a frase mais forte nos 2 primeiros segundos.
+
+**Texto na tela:** A FRASE MAIS FORTE DO TRECHO
+
+**CTA:** Segue pra mais cortes.

@@ -15,3 +15,13 @@
 
 ## Exemplo de frase
 > "Faz um POV: você é estagiário e o chefe descobre que você fez 30 vídeos em 1 hora."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "POV: o chefe pediu o vídeo pra ontem."
+- "POV: você fez 30 vídeos em 1 hora e ninguém acredita."
+- "POV: você é o editor e é sexta 23h."
+
+**Texto na tela:** POV: PRA ONTEM
+
+**CTA:** Manda pra quem vive isso.

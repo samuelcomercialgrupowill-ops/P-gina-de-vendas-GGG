@@ -18,3 +18,13 @@
 
 ## Exemplo de frase
 > "Faz um jornal com âncora anunciando: 'URGENTE: editores de vídeo estão sendo substituídos por uma fábrica de vídeos com IA'."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "URGENTE: editores estão sendo trocados por IA."
+- "Plantão: um vídeo pronto com uma frase só."
+- "A notícia que o seu chefe não quer que você veja."
+
+**Texto na tela:** PLANTÃO · URGENTE
+
+**CTA:** Segue pra não ficar sabendo por último.

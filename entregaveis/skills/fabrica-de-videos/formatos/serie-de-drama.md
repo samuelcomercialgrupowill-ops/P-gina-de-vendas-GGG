@@ -21,3 +21,13 @@
 
 ## Exemplo de frase
 > "Faz uma série de drama de 5 episódios: uma faxineira descobre que o patrão milionário é o pai que abandonou ela. Episódio 1 termina quando ela acha a foto dela criança na gaveta dele."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Ela limpava a casa do homem que abandonou ela."
+- "No episódio de hoje, a mentira de 20 anos cai."
+- "Ele não sabia quem era a faxineira. Até hoje."
+
+**Texto na tela:** EP. 1 · O SEGREDO DA GAVETA
+
+**CTA:** Segue pra ver o EP. 2 amanhã. Ele vai descobrir.

@@ -18,3 +18,13 @@
 
 ## Exemplo de frase
 > "Faz um podcast com dois apresentadores de IA discutindo se editor de vídeo vai acabar."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Editor de vídeo vai acabar. E eu vou provar."
+- "Você não vai gostar do que eu vou falar."
+- "Quem cobra por hora de edição já perdeu."
+
+**Texto na tela:** EDITOR VAI ACABAR?
+
+**CTA:** Comenta: você concorda ou discorda?

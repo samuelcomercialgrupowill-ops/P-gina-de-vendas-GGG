@@ -18,3 +18,13 @@
 
 ## Exemplo de frase
 > "Faz uma novelinha de fruta: um editor banana é demitido pelo chefe abacaxi por demorar 3 horas num corte, e a irmã morango mostra pra ele uma IA que edita sozinha."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "VOCÊ ESTÁ DEMITIDO!"
+- "3 horas num corte. Foi isso que acabou com ele."
+- "Humilharam a banana na frente de todo mundo."
+
+**Texto na tela:** O EDITOR HUMILHADO
+
+**CTA:** Segue pra ver a vingança na parte 2.

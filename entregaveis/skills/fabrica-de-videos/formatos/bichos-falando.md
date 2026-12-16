@@ -15,3 +15,13 @@
 
 ## Exemplo de frase
 > "Faz um gato falando que reclama que o dono passa o dia editando vídeo e não dá comida."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Meu dono edita vídeo o dia inteiro e esquece de mim."
+- "O gato tem uma reclamação pra fazer."
+- "O cachorro descobriu a senha do Wi-Fi. Deu ruim."
+
+**Texto na tela:** O GATO REVOLTADO
+
+**CTA:** Marca o amigo que é esse dono.

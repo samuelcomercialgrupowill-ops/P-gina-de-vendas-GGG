@@ -1,6 +1,6 @@
 ---
 name: fabrica-de-videos
-description: Cria videos curtos verticais (Reels, TikTok, Shorts) a partir de uma frase, em 20 formatos: serie de drama, novelinha, jornal, conto de fadas 3D, mundo de blocos, anime 2D, bichos falando, terror, comedia, podcast com IA, curiosidades, historia real, antes e depois, top 5, POV, tutorial, explicacao ilustrada, motivacional, animacao 3D e corte de live/podcast/gameplay. Escreve o roteiro, gera imagens, clipes com boca mexendo e vozes com as ferramentas de IA conectadas (fal.ai, vidIQ, OpenArt), monta o video com legenda automatica palavra por palavra, musica e efeitos, e entrega o MP4 pronto em 1080x1920.
+description: Cria videos curtos verticais (Reels, TikTok, Shorts) a partir de uma frase, em 20 formatos: serie de drama, novelinha, jornal, conto de fadas 3D, mundo de blocos, anime 2D, bichos falando, terror, comedia, podcast com IA, curiosidades, historia real, antes e depois, top 5, POV, tutorial, explicacao ilustrada, motivacional, animacao 3D e corte de live/podcast/gameplay. Escreve o roteiro, gera imagens, clipes com boca mexendo e vozes com as ferramentas de IA conectadas (fal.ai, vidIQ, OpenArt), escreve toda a copy (gancho, roteiro, texto na tela, legenda do post e CTA) no tom da copy suja do digital como orquestrador de copy, monta o video com legenda automatica palavra por palavra, musica e efeitos, e entrega o MP4 pronto em 1080x1920.
 ---
 
 # Fábrica de Vídeos
@@ -55,8 +55,11 @@ Preço por segundo de vídeo gerado (dólar ≈ R$ 5,50 + IOF). Sempre mostre a 
 
 Dica de economia: anime só as cenas de ação e use lip-sync só nos closes com fala; o resto vai como imagem com movimento (`mov`), que é grátis.
 
+## Você é o orquestrador de copy
+Toda copy do vídeo (gancho, falas, texto na tela, legenda do post, CTA) sai do **`copy/orquestrador.md`**, no tom da **copy suja do digital**: crua, provocativa, falada como gente, sem cara de empresa. Leia esse arquivo antes de escrever qualquer roteiro. Cada guia de formato tem uma seção "Copy suja" com ganchos prontos para começar.
+
 ## Passo a passo (todos os formatos, menos corte)
-1. **Roteiro.** Escreva um gancho forte nos 2 primeiros segundos, a história em cenas curtas (1 ação por cena) e um final que dá vontade de ver de novo. 15 a 30 segundos. Mostre o roteiro e espere o "ok".
+1. **Copy e roteiro.** Siga o processo do orquestrador: analise o público, a dor e o inimigo, escolha o ângulo, escreva 5 ganchos e escolha o melhor, depois o roteiro em cenas curtas (1 ação por cena) e um final com tensão ou CTA. Mostre ângulo, ganchos, roteiro e legenda do post e espere o "ok".
 2. **Gerar o material** com as ferramentas conectadas, sempre em 9:16:
    - imagens de cada cena (mesmos personagens, mesmo estilo em todas);
    - clipes animados a partir das imagens nas cenas de ação;
@@ -67,7 +70,7 @@ Dica de economia: anime só as cenas de ação e use lip-sync só nos closes com
    `python SKILL/scripts/fabrica.py montar roteiro.json`
    A legenda é feita sozinha a partir da fala. Se o transcritor errar um nome, corrija em `legenda.trocas` e rode de novo (a transcrição fica guardada, só o vídeo é refeito).
 5. **Conferir.** Tire quadros do vídeo (`fabrica.py foto VIDEO --em 5 --saida q.png`) e olhe: legenda legível, cena certa em cada fala, sem tela preta.
-6. **Entregar** o caminho do MP4 e uma legenda de post com 3 a 5 hashtags.
+6. **Entregar** o caminho do MP4 e a legenda do post no modelo do orquestrador (gancho, história, virada, CTA, 3 a 5 hashtags).
 
 ## Modelo de roteiro.json
 ```json

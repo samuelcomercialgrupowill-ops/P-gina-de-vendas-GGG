@@ -17,3 +17,13 @@
 
 ## Exemplo de frase
 > "Faz uma história real narrada sobre o naufrágio de um navio famoso em 1912."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Ele perdeu tudo em 24 horas."
+- "Essa história é real. E piora."
+- "Avisaram. Ninguém escutou."
+
+**Texto na tela:** HISTÓRIA REAL
+
+**CTA:** Segue pra ver a parte 2.

@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um top 5 de profissões que a IA vai mudar até 2030."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "5 profissões que a IA vai engolir. A nº 1 é a sua?"
+- "O número 1 vai te deixar com medo."
+- "Se você trabalha com a nº 3, presta atenção."
+
+**Texto na tela:** TOP 5 · A Nº 1 CHOCA
+
+**CTA:** Salva e comenta qual devia ser a nº 1.

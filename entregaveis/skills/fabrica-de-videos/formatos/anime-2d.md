@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um anime 2D de um garoto que descobre que consegue editar a realidade como se fosse um vídeo."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Ele descobriu que podia editar a realidade."
+- "Riram do poder dele. Erro."
+- "O dia em que o fraco virou o mais forte da sala."
+
+**Texto na tela:** O EDITOR DA REALIDADE
+
+**CTA:** Segue pra ver o próximo capítulo.

@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um 'você sabia' sobre por que o polvo tem três corações."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "O polvo tem 3 corações. E isso não é o mais estranho."
+- "Ninguém te contou isso na escola."
+- "Você vai olhar diferente depois desse vídeo."
+
+**Texto na tela:** VOCÊ SABIA?
+
+**CTA:** Salva e manda pra quem não sabia.

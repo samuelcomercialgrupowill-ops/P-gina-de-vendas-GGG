@@ -16,3 +16,13 @@
 
 ## Exemplo de frase
 > "Faz um tutorial rápido de como transformar uma frase num vídeo pronto em 3 passos."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Para de editar na mão. Faz assim."
+- "3 passos. 1 frase. Vídeo pronto."
+- "O jeito que ninguém te ensinou."
+
+**Texto na tela:** 3 PASSOS · 1 FRASE
+
+**CTA:** Salva antes que você esqueça.

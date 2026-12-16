@@ -18,3 +18,13 @@
 
 ## Exemplo de frase
 > "Faz um vídeo de bonecos de montar: um editor de bloquinhos tenta montar um vídeo peça por peça e o chefe derruba tudo."
+
+## Copy suja (passa pelo `copy/orquestrador.md`)
+**Ganchos prontos:**
+- "Ele montou o vídeo peça por peça. O chefe derrubou tudo."
+- "3 horas montando. 1 segundo pra destruir."
+- "Olha o que acontece quando você edita na mão."
+
+**Texto na tela:** PEÇA POR PEÇA
+
+**CTA:** Manda pra quem ainda edita na mão.
