@@ -72,6 +72,22 @@ Toda copy do vídeo (gancho, falas, texto na tela, legenda do post, CTA) sai do 
 5. **Conferir.** Tire quadros do vídeo (`fabrica.py foto VIDEO --em 5 --saida q.png`) e olhe: legenda legível, cena certa em cada fala, sem tela preta.
 6. **Entregar** o caminho do MP4 e a legenda do post no modelo do orquestrador (gancho, história, virada, CTA, 3 a 5 hashtags).
 
+## Vozes próprias (grátis, sem crédito)
+A skill tem 8 vozes próprias em português do Brasil que rodam no computador, sem gastar crédito (`scripts/voz.py`). Use como padrão para narração; use ElevenLabs/vidIQ só quando o usuário pedir emoção forte (choro, grito) e aprovar o custo.
+
+| Voz | Jeito |
+|---|---|
+| `masc-1` | grave e encorpada (parecida com o Will) |
+| `masc-2` | grave, timbre de narrador |
+| `masc-3` | bem grave, mistura de 3 vozes |
+| `masc-4` | masculina brasileira natural |
+| `fem-1` | feminina brasileira natural |
+| `fem-2` | suave e acolhedora |
+| `fem-3` | séria e elegante, narradora |
+| `fem-4` | jovem e animada |
+
+`python SKILL/scripts/voz.py falar --voz masc-1 --arquivo fala.txt --saida voz.mp3` (primeira vez: `pip install kokoro-onnx soundfile huggingface_hub` e instale o `espeak-ng`; o modelo de ~330 MB baixa sozinho). Na novelinha, gere uma fala por personagem com vozes diferentes e junte com ffmpeg.
+
 ## Modelo de roteiro.json
 ```json
 {
