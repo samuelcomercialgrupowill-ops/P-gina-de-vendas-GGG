@@ -1,6 +1,6 @@
 ---
 name: fabrica-de-videos
-description: Cria videos curtos verticais (Reels, TikTok, Shorts) a partir de uma frase. Use quando o usuario pedir um video, um reels, uma novelinha, uma historinha com personagens, um video motivacional, uma animacao 3D estilo cinema ou um corte de live/podcast/gameplay. Escreve o roteiro, gera imagens, clipes e vozes com as ferramentas de IA conectadas, monta o video com legenda automatica palavra por palavra, musica e efeitos, e entrega o MP4 pronto em 1080x1920.
+description: Cria videos curtos verticais (Reels, TikTok, Shorts) a partir de uma frase, em 20 formatos: serie de drama, novelinha, jornal, conto de fadas 3D, mundo de blocos, anime 2D, bichos falando, terror, comedia, podcast com IA, curiosidades, historia real, antes e depois, top 5, POV, tutorial, explicacao ilustrada, motivacional, animacao 3D e corte de live/podcast/gameplay. Escreve o roteiro, gera imagens, clipes com boca mexendo e vozes com as ferramentas de IA conectadas (fal.ai, vidIQ, OpenArt), monta o video com legenda automatica palavra por palavra, musica e efeitos, e entrega o MP4 pronto em 1080x1920.
 ---
 
 # Fábrica de Vídeos
@@ -12,19 +12,50 @@ O programa que monta o vídeo fica em `scripts/fabrica.py`, dentro da pasta dest
 ## Antes de começar
 1. Confira o `ffmpeg` (`ffmpeg -version`). Se faltar, mostre como instalar (guia de instalação) e pare.
 2. Confira o transcritor da legenda (`python -c "import faster_whisper"`). Se faltar: `pip install faster-whisper`.
-3. Veja quais ferramentas de IA estão conectadas no Claude (gerador de imagem, de vídeo e de voz, por exemplo vidIQ ou OpenArt). Diga ao usuário o que cada etapa vai custar em créditos **antes** de gerar.
+3. Veja quais ferramentas de IA estão conectadas no Claude (fal.ai, vidIQ, OpenArt). No fal.ai, rode `check_account_status` para ver o saldo. Diga ao usuário quanto cada etapa vai custar, em reais, **antes** de gerar.
 
-## Os 4 formatos
-| Formato | Guia | Do que precisa |
-|---|---|---|
-| Novelinha / personagens com IA | `formatos/novelinha.md` | imagens dos personagens, alguns clipes animados, vozes de diálogo |
-| Vídeo motivacional | `formatos/motivacional.md` | uma narração séria, 4 a 6 imagens fortes, música |
-| Animação 3D estilo cinema | `formatos/animacao-3d.md` | 3 a 6 clipes animados de 4 a 6 s, narração ou falas |
-| Corte de live, podcast ou gameplay | `formatos/corte.md` | o vídeo original (usa a skill `corte-pronto`) |
+## Os 20 formatos
+Leia o guia do formato pedido antes de começar. Se o usuário não disser o formato, sugira o mais parecido.
 
-Leia o guia do formato pedido antes de começar.
+| # | Formato | Guia | Do que precisa |
+|---|---|---|---|
+| 1 | ⭐ **Série de Drama** (top) | `formatos/serie-de-drama.md` | bíblia da série, elenco fixo, lip-sync, cliffhanger |
+| 2 | Novelinha / personagens com IA | `formatos/novelinha.md` | personagens, clipes animados, diálogo |
+| 3 | Jornal / Telejornal com âncora | `formatos/jornal.md` | âncora fictício com lip-sync, tarja |
+| 4 | Conto de Fadas 3D (estilo animação de cinema) | `formatos/conto-de-fadas-3d.md` | todas as cenas animadas, narrador |
+| 5 | Mundo de Blocos (bonecos de montar) | `formatos/mundo-de-blocos.md` | estilo brinquedo, stop-motion |
+| 6 | Animação 3D estilo cinema | `formatos/animacao-3d.md` | 3 a 6 clipes animados |
+| 7 | Desenho 2D / Anime | `formatos/anime-2d.md` | estilo anime, elenco fixo |
+| 8 | Bichos Falando | `formatos/bichos-falando.md` | animais com lip-sync, vozes engraçadas |
+| 9 | Terror / Mistério | `formatos/terror-misterio.md` | clima escuro, voz sussurrada |
+| 10 | Comédia / Esquete | `formatos/comedia-esquete.md` | 2–3 personagens, punchline |
+| 11 | Podcast com Personagens de IA | `formatos/podcast-ia.md` | 2 apresentadores fictícios, diálogo |
+| 12 | Curiosidades / Você sabia? | `formatos/curiosidades.md` | fato confirmado, 1 imagem por frase |
+| 13 | História Real Narrada | `formatos/historia-real.md` | fatos conferidos, narração séria |
+| 14 | Antes e Depois | `formatos/antes-e-depois.md` | mesma cena antes/depois, transição |
+| 15 | Ranking / Top 5 | `formatos/ranking-top5.md` | 5 itens, número na tela |
+| 16 | POV | `formatos/pov.md` | câmera em primeira pessoa |
+| 17 | Tutorial Rápido | `formatos/tutorial-rapido.md` | 3–5 passos, telas sem dados pessoais |
+| 18 | Explicação com Ilustrações | `formatos/explicacao-ilustrada.md` | ilustrações, números na tela |
+| 19 | Vídeo Motivacional | `formatos/motivacional.md` | narração séria, 4–6 imagens, música |
+| 20 | Corte de live, podcast ou gameplay | `formatos/corte.md` | o vídeo original (skill `corte-pronto`) |
 
-## Passo a passo (novelinha, motivacional e 3D)
+## Motor de geração e custo (fal.ai, paga só o que usar)
+Preço por segundo de vídeo gerado (dólar ≈ R$ 5,50 + IOF). Sempre mostre a conta em reais antes de gerar.
+
+| Uso | Endpoint fal.ai | US$/s | 40 s ≈ |
+|---|---|---|---|
+| Animar imagem, mais barato | `minimax/h3-max-turbo/image-to-video` | 0,025 | R$ 7 |
+| Animar imagem, barato | `alibaba/happy-wan/image-to-video` | 0,025 | R$ 7 |
+| Animar imagem, boa qualidade | `minimax/h3/image-to-video` ou `alibaba/wan-3.0/image-to-video` | 0,05 | R$ 13 |
+| **Boca mexendo (falas)** | `minimax/h3-max/lip-sync/image-to-video` | 0,05 | R$ 13 |
+| Avatar falando | `fal-ai/kling-video/ai-avatar/v2/standard` | 0,056 | R$ 15 |
+| Cinema | `fal-ai/kling-video/v2.5-turbo/pro/image-to-video` | 0,07 | R$ 17 |
+| Cinema premium | `fal-ai/kling-video/v3/pro/image-to-video` | 0,14 | R$ 32 |
+
+Dica de economia: anime só as cenas de ação e use lip-sync só nos closes com fala; o resto vai como imagem com movimento (`mov`), que é grátis.
+
+## Passo a passo (todos os formatos, menos corte)
 1. **Roteiro.** Escreva um gancho forte nos 2 primeiros segundos, a história em cenas curtas (1 ação por cena) e um final que dá vontade de ver de novo. 15 a 30 segundos. Mostre o roteiro e espere o "ok".
 2. **Gerar o material** com as ferramentas conectadas, sempre em 9:16:
    - imagens de cada cena (mesmos personagens, mesmo estilo em todas);
@@ -70,4 +101,6 @@ Leia o guia do formato pedido antes de começar.
 - Nada de imagem de banco, vídeo de outro perfil ou logo de outra marca: tudo é gerado na hora.
 - Rosto de pessoa real só com autorização dela.
 - Cortes só de lives e podcasts que **autorizam cortes**, ou de gameplay gravada pelo próprio usuário.
-- Sempre diga o custo em créditos antes de gerar e nunca gere duas vezes a mesma cena sem o usuário pedir.
+- Sempre diga o custo (em reais ou créditos) antes de gerar e nunca gere duas vezes a mesma cena sem o usuário pedir.
+- Nada de nome de marca, estúdio ou personagem famoso nos prompts (ex.: em vez de "estilo Disney" use o formato Conto de Fadas 3D; em vez de "Lego", Mundo de Blocos).
+- Nada de split-screen. Personagem que fala aparece com a boca mexendo (lip-sync), não como imagem parada.
