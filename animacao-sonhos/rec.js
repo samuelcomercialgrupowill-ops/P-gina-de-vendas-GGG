@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const [k,n,sp]=process.argv.slice(2).map(Number);const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('file://'+__dirname+'/film.html');await p.evaluate(()=>Promise.all([document.fonts.load('800 20px BC'),document.fonts.load('700 20px BC')]));const T=await p.evaluate(()=>TOT),N=Math.floor(T/sp*30);
+for(let i=Math.floor(N*k/n);i<Math.floor(N*(k+1)/n);i++){await p.evaluate(t=>window.render(t),i*sp/30);await p.screenshot({path:`${__dirname}/fr/f${String(i).padStart(5,'0')}.jpg`,type:'jpeg',quality:94})}console.log('ok',k,N);await b.close()})();
